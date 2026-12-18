@@ -1074,6 +1074,7 @@ img { display: block; max-width: 100%; }
   margin-right: 4px;
 }
 .cal-dot-sample.b2 { background: var(--teal); }
+.cal-dot-sample.busy { background: #C8C4BE; }
 .cal-grid-wrap {
   display: grid;
   grid-template-columns: 1fr;
@@ -1169,10 +1170,10 @@ img { display: block; max-width: 100%; }
 }
 .cal-hour-seg {
   border-radius: 3px;
-  background: #E8F6EF;
+  background: #D6D3CE;
 }
-.cal-hour-seg.busy.b1 { background: #FF8C72; }
-.cal-hour-seg.busy.b2 { background: #2DD4BF; }
+.cal-hour-seg.free.b1 { background: var(--coral); }
+.cal-hour-seg.free.b2 { background: var(--teal); }
 .cal-hour-labels {
   display: flex;
   justify-content: space-between;
@@ -1194,8 +1195,9 @@ img { display: block; max-width: 100%; }
   padding: 2px 7px;
   border-radius: 999px;
 }
-.cal-slot-badge.busy { background: #FFE9E3; color: #C2381C; }
-.cal-slot-badge.free { background: #E6F8EE; color: #0B7A43; }
+.cal-slot-badge.busy { background: #ECEAE7; color: #6B6762; }
+.cal-slot-badge.free.b1 { background: #FFEBE5; color: #C2381C; }
+.cal-slot-badge.free.b2 { background: #DFF7F3; color: #0B7A6E; }
 
 /* Check-in Card in Blog Section */
 .checkin-box {
@@ -1556,8 +1558,9 @@ img { display: block; max-width: 100%; }
         <button class="cal-month-btn" id="cal-next-btn" onclick="stepCalMonth(1)" aria-label="다음 달">›</button>
       </div>
       <div class="cal-legend">
-        <span><i class="cal-dot-sample"></i>1호점 예약 있는 날</span>
-        <span><i class="cal-dot-sample b2"></i>2호점 예약 있는 날</span>
+        <span><i class="cal-dot-sample"></i>1호점 예약 가능</span>
+        <span><i class="cal-dot-sample b2"></i>2호점 예약 가능</span>
+        <span><i class="cal-dot-sample busy"></i>예약 마감</span>
       </div>
     </div>
 
@@ -2130,7 +2133,8 @@ function renderCalBranch(branchKey, title, sub) {
   selBusy.forEach(([s, e]) => { for (let h = s; h < e; h++) busyHours.add(h); });
   let barHtml = "";
   for (let h = 0; h < 24; h++) {
-    barHtml += `<div class="cal-hour-seg ${busyHours.has(h) ? `busy ${branchKey}` : ""}" title="${h}시~${h+1}시"></div>`;
+    const isFree = !busyHours.has(h);
+    barHtml += `<div class="cal-hour-seg ${isFree ? `free ${branchKey}` : "busy"}" title="${h}시~${h+1}시"></div>`;
   }
 
   const [sy, sm, sd] = sel.split("-").map(Number);
@@ -2139,7 +2143,7 @@ function renderCalBranch(branchKey, title, sub) {
 
   document.getElementById(`cal-card-${branchKey}`).innerHTML = `
     <div class="cal-card-head">
-      <span class="cal-card-title">${title}</span>
+      <span class="cal-card-title" style="color:${branchKey === "b1" ? "var(--coral)" : "var(--teal)"};">${title}</span>
       <span class="cal-card-sub">${sub}</span>
     </div>
     <div class="cal-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
@@ -2149,8 +2153,8 @@ function renderCalBranch(branchKey, title, sub) {
       <div class="cal-timeline-bar">${barHtml}</div>
       <div class="cal-hour-labels"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>
       <div class="cal-slot-rows">
+        <div class="cal-slot-row"><span class="cal-slot-badge free ${branchKey}">예약 가능</span><span>${selFree.length ? selFree.map(([s, e]) => `${fmtHour(s)}~${fmtHour(e)}`).join(" · ") : "전 시간 마감"}</span></div>
         <div class="cal-slot-row"><span class="cal-slot-badge busy">예약 마감</span><span>${selBusy.length ? selBusy.map(([s, e]) => `${fmtHour(s)}~${fmtHour(e)}`).join(" · ") : "없음"}</span></div>
-        <div class="cal-slot-row"><span class="cal-slot-badge free">예약 가능</span><span>${selFree.length ? selFree.map(([s, e]) => `${fmtHour(s)}~${fmtHour(e)}`).join(" · ") : "전 시간 마감"}</span></div>
       </div>
     </div>
   `;
