@@ -206,7 +206,7 @@ img { display: block; max-width: 100%; }
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: var(--shadow);
-  margin-bottom: 16px;
+  margin-bottom: 6px;
 }
 .hero-slider {
   display: flex;
@@ -237,17 +237,12 @@ img { display: block; max-width: 100%; }
   font-weight: 700;
 }
 .hero-illust-note {
-  position: absolute;
-  bottom: 8px;
-  right: 12px;
-  z-index: 3;
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
-  font-size: 9px;
+  margin: 0 4px 14px;
+  color: var(--ink-muted);
+  font-size: 8.5px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.3;
   text-align: right;
-  pointer-events: none;
 }
 .slider-arrow {
   position: absolute;
@@ -1348,7 +1343,6 @@ img { display: block; max-width: 100%; }
     <p class="hero-sub"><strong>누적 후기 750+</strong> · 스터디·회의부터 파티·보드게임·스위치까지 24시간 우리끼리 편하게 즐겨요!</p>
 
     <div class="hero-slider-wrap">
-      <div class="hero-illust-note">※ 본 이미지는 공간 분위기를 담은 일러스트입니다. 실제 공간 대표 사진은 아래에서 확인해주세요.</div>
       <div class="hero-slider" id="hero-slider">
         <div class="hero-slide">
           <img src="images/hero-1.jpg" alt="친구들과 파티룸에서 즐거운 모임을 즐기는 일러스트">
@@ -1376,6 +1370,7 @@ img { display: block; max-width: 100%; }
         <button class="slider-dot" onclick="goHeroSlide(3)" aria-label="4번"></button>
       </div>
     </div>
+    <div class="hero-illust-note">※ 본 이미지는 공간 분위기를 담은 일러스트입니다. 실제 공간 대표 사진은 아래에서 확인해주세요.</div>
 
     <div class="inquiry-bar">
       <div class="inquiry-text">
