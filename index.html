@@ -937,6 +937,350 @@ img { display: block; max-width: 100%; }
   margin-top: 2px;
 }
 
+/* Package & Naver Coupon Strip */
+.pkg-coupon-wrap {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .pkg-coupon-wrap { grid-template-columns: 1fr 1fr; }
+}
+.pkg-box {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pkg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pkg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFF0EB;
+  color: var(--coral);
+}
+.pkg-badge.teal {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+.pkg-badge.naver {
+  background: #E9F9EE;
+  color: #039347;
+}
+.pkg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pkg-item {
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.pkg-item strong { color: var(--ink); font-weight: 800; }
+.pkg-item span { display: block; color: var(--ink-muted); font-size: 12.5px; margin-top: 2px; }
+
+.coupon-box {
+  background: linear-gradient(135deg, #F1FCF5 0%, #FFFFFF 100%);
+  border: 1.5px solid #B6EAC7;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.coupon-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.coupon-chip {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #C6EED3;
+  color: #066C36;
+}
+.btn-naver {
+  background: #03C75A;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(3, 199, 90, 0.22);
+}
+.btn-naver:hover { background: #02B351; }
+
+/* Calendar Section */
+.cal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.cal-month-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.cal-month-btn {
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+}
+.cal-month-btn:disabled { opacity: 0.3; cursor: default; }
+.cal-month-label { font-size: 14px; font-weight: 800; color: var(--ink); }
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.cal-dot-sample {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--coral);
+  margin-right: 4px;
+}
+.cal-dot-sample.b2 { background: var(--teal); }
+.cal-grid-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 780px) {
+  .cal-grid-wrap { grid-template-columns: 1fr 1fr; }
+}
+.cal-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+}
+.cal-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cal-card-title { font-size: 15px; font-weight: 900; color: var(--ink); }
+.cal-card-sub { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day-btn {
+  border: 1px solid transparent;
+  background: var(--surface-soft);
+  border-radius: 10px;
+  padding: 7px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: all 0.12s;
+}
+.cal-day-btn:hover:not(:disabled) { border-color: var(--ink-muted); }
+.cal-day-btn:disabled {
+  background: transparent;
+  color: #C7C3BE;
+  cursor: default;
+}
+.cal-day-btn.selected.b1 {
+  background: var(--coral);
+  color: #FFFFFF;
+}
+.cal-day-btn.selected.b2 {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+.cal-day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: transparent;
+}
+.cal-day-btn.has-busy.b1 .cal-day-dot { background: var(--coral); }
+.cal-day-btn.has-busy.b2 .cal-day-dot { background: var(--teal); }
+.cal-day-btn.selected .cal-day-dot { background: #FFFFFF !important; }
+.cal-detail {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.cal-detail-date {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.cal-timeline-bar {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+  height: 16px;
+  margin-bottom: 4px;
+}
+.cal-hour-seg {
+  border-radius: 3px;
+  background: #E8F6EF;
+}
+.cal-hour-seg.busy.b1 { background: #FF8C72; }
+.cal-hour-seg.busy.b2 { background: #2DD4BF; }
+.cal-hour-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.cal-slot-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+.cal-slot-row { display: flex; gap: 8px; align-items: baseline; }
+.cal-slot-badge {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.cal-slot-badge.busy { background: #FFE9E3; color: #C2381C; }
+.cal-slot-badge.free { background: #E6F8EE; color: #0B7A43; }
+
+/* Check-in Card in Blog Section */
+.checkin-box {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #FFF5F0 0%, #FFFFFF 100%);
+  border: 1.5px solid #FFD2C4;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checkin-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.checkin-box-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.checkin-box-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Games Inventory */
+.games-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .games-grid { grid-template-columns: 1fr 1fr; }
+}
+.games-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.games-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.games-card-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.games-group-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+.game-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.game-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.game-pill.switch-b1 { background: #FFF2EE; border-color: #FFD5C8; color: #C2381C; }
+.game-pill.switch-b2 { background: #ECFDF9; border-color: #BAEBE0; color: #0B7A6E; }
+
 /* Footer */
 .footer {
   margin-top: 44px;
@@ -966,6 +1310,7 @@ img { display: block; max-width: 100%; }
     <a class="brand" href="#"><span class="brand-dot"></span>우리끼리 놀이터</a>
     <div class="nav-pills">
       <a class="nav-pill" href="#branches">1·2호점 비교</a>
+      <a class="nav-pill" href="#calendar">예약현황</a>
       <a class="nav-pill" href="#gathering">모임·시설</a>
       <a class="nav-pill" href="#guide">이용 안내</a>
       <a class="nav-pill" href="#location">오시는 길</a>
@@ -1155,6 +1500,71 @@ img { display: block; max-width: 100%; }
         </div>
       </article>
     </div>
+
+    <!-- 가성비 패키지 & 네이버 쿠폰 혜택 -->
+    <div class="pkg-coupon-wrap">
+      <div class="pkg-box">
+        <div class="pkg-head">
+          <span class="pkg-badge">💡 가성비 패키지 강점</span>
+          <span class="pkg-badge teal">10인까지 추가금 X</span>
+        </div>
+        <div class="pkg-list">
+          <div class="pkg-item">
+            <strong>☀️ 한낮 알뜰 패키지 (09:00 ~ 17:00)</strong>
+            <span>낮 시간대 8시간 통대관 · 10인까지 추가 인원 요금 없이 여유롭게 이용</span>
+          </div>
+          <div class="pkg-item">
+            <strong>🌙 올나이트 패키지 (00:00 ~ 09:00)</strong>
+            <span>자정부터 아침까지 9시간 · 10인까지 추가금 없이 합리적인 가격으로 밤샘 모임</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="coupon-box">
+        <div>
+          <div class="pkg-head" style="margin-bottom:8px;">
+            <span class="pkg-badge naver">🎟️ 네이버 예약 전용 쿠폰 혜택</span>
+          </div>
+          <div class="coupon-chips">
+            <span class="coupon-chip">플레이스 저장 + 포토리뷰 이벤트</span>
+            <span class="coupon-chip">5,000원 할인 쿠폰</span>
+            <span class="coupon-chip">알림받기 10% 할인 쿠폰</span>
+          </div>
+          <p style="margin:10px 0 0; font-size:12.5px; color:var(--ink-muted); line-height:1.5;">
+            네이버 예약 페이지에서 쿠폰 다운로드 후 바로 적용할 수 있어요. (플레이스 저장 + 별 5개 포토리뷰 참여 시 평일 1시간 무료 연장 등 혜택 제공)
+          </p>
+        </div>
+        <a class="btn btn-naver" href="https://m.place.naver.com/place/1875186067/ticket" target="_blank" rel="noopener">네이버 쿠폰 확인 &amp; 예약하기 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 예약현황 캘린더 -->
+  <section class="section" id="calendar">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow navy">CALENDAR</div>
+        <h2 class="sec-title">1·2호점 예약현황</h2>
+        <p class="sec-desc">날짜를 눌러 예약 가능 시간을 바로 확인해 보세요. <span id="cal-updated-at" style="font-weight:700; color:var(--ink);"></span></p>
+      </div>
+    </div>
+
+    <div class="cal-top-bar">
+      <div class="cal-month-nav">
+        <button class="cal-month-btn" id="cal-prev-btn" onclick="stepCalMonth(-1)" aria-label="이전 달">‹</button>
+        <span class="cal-month-label" id="cal-month-label">2026년 12월</span>
+        <button class="cal-month-btn" id="cal-next-btn" onclick="stepCalMonth(1)" aria-label="다음 달">›</button>
+      </div>
+      <div class="cal-legend">
+        <span><i class="cal-dot-sample"></i>1호점 예약 있는 날</span>
+        <span><i class="cal-dot-sample b2"></i>2호점 예약 있는 날</span>
+      </div>
+    </div>
+
+    <div class="cal-grid-wrap">
+      <article class="cal-card" id="cal-card-b1"></article>
+      <article class="cal-card" id="cal-card-b2"></article>
+    </div>
   </section>
 
   <!-- 실제 이용자 후기 -->
@@ -1218,6 +1628,82 @@ img { display: block; max-width: 100%; }
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10h18M5 10v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9"/><path d="M8 6V4M16 6V4"/></svg>
         </div>
         <div><strong>주방 &amp; 편의시설</strong><span>정수기·전자레인지·식기류·와인잔</span></div>
+      </div>
+    </div>
+
+    <!-- 1·2호점 게임 보유 목록 -->
+    <div style="margin-top:24px;">
+      <div class="eyebrow navy" style="margin-bottom:4px;">GAMES</div>
+      <h3 style="margin:0 0 10px; font-size:18px; font-weight:900; color:var(--ink);">🎮 1·2호점 스위치 &amp; 보드게임 보유 목록</h3>
+      <div class="games-grid">
+        <article class="games-card">
+          <div class="games-card-head">
+            <span class="games-card-title">1호점 보유 게임</span>
+            <span class="pkg-badge">스위치 4종 · 보드게임 15종</span>
+          </div>
+          <div>
+            <div class="games-group-label">닌텐도 스위치 게임칩</div>
+            <div class="game-pills">
+              <span class="game-pill switch-b1">슈퍼 마리오 파티</span>
+              <span class="game-pill switch-b1">마리오 카트 8 디럭스</span>
+              <span class="game-pill switch-b1">오버쿡드! 올 유 캔 잇</span>
+              <span class="game-pill switch-b1">프리티 프린세스 매지컬 코디네이트</span>
+            </div>
+          </div>
+          <div>
+            <div class="games-group-label">보드게임</div>
+            <div class="game-pills">
+              <span class="game-pill">사건의 재구성</span>
+              <span class="game-pill">모노폴리 클래식</span>
+              <span class="game-pill">다빈치 코드</span>
+              <span class="game-pill">할리갈리</span>
+              <span class="game-pill">우노</span>
+              <span class="game-pill">꼬치의 달인</span>
+              <span class="game-pill">젠가</span>
+              <span class="game-pill">테이블톡 베이직</span>
+              <span class="game-pill">커플 질문카드</span>
+              <span class="game-pill">기울어진 천칭의 운명</span>
+              <span class="game-pill">테러: 원신</span>
+              <span class="game-pill">테러: 본실</span>
+              <span class="game-pill">보통의 적백미스터리</span>
+              <span class="game-pill">폭풍과 함께 아랑이 오셨다</span>
+              <span class="game-pill">시체와 온천</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="games-card">
+          <div class="games-card-head">
+            <span class="games-card-title">2호점 보유 게임</span>
+            <span class="pkg-badge teal">스위치 5종 · 보드게임 11종</span>
+          </div>
+          <div>
+            <div class="games-group-label">닌텐도 스위치 게임칩</div>
+            <div class="game-pills">
+              <span class="game-pill switch-b2">닌텐도 스위치 스포츠</span>
+              <span class="game-pill switch-b2">슈퍼 마리오 파티</span>
+              <span class="game-pill switch-b2">마리오 파티 슈퍼스타즈</span>
+              <span class="game-pill switch-b2">마리오 카트 8 디럭스</span>
+              <span class="game-pill switch-b2">슈퍼 스매시브라더스 얼티밋</span>
+            </div>
+          </div>
+          <div>
+            <div class="games-group-label">보드게임</div>
+            <div class="game-pills">
+              <span class="game-pill">꼬치의 달인</span>
+              <span class="game-pill">할리갈리</span>
+              <span class="game-pill">뱅!</span>
+              <span class="game-pill">다빈치 코드</span>
+              <span class="game-pill">우노</span>
+              <span class="game-pill">우노 플립!</span>
+              <span class="game-pill">로보77</span>
+              <span class="game-pill">도블</span>
+              <span class="game-pill">이미지게임 카드</span>
+              <span class="game-pill">리얼바디 거북스프 (연애&amp;기묘 편)</span>
+              <span class="game-pill">리얼바디 거북스프 (죽음&amp;비온 편)</span>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1402,9 +1888,16 @@ img { display: block; max-width: 100%; }
       </div>
     </div>
     <div class="blog-grid">
-      <a class="blog-link-card" href="https://m.blog.naver.com/ournoriteo/224049633498" target="_blank" rel="noopener">
-        <div><span>🎉 우리끼리놀이터 브랜드 스토리</span><span class="sub">스터디·파티 올인원 공간 소개</span></div><span>→</span>
-      </a>
+      <div class="checkin-box">
+        <div class="checkin-box-head">
+          <span class="checkin-box-title">🔑 입실 방법</span>
+          <a class="btn btn-kakao" style="min-height:36px; padding:6px 12px; font-size:12.5px;" href="https://pf.kakao.com/_xjPpUG/chat" target="_blank" rel="noopener">@우리끼리놀이터 카톡 바로가기 ↗</a>
+        </div>
+        <p class="checkin-box-body">
+          예약을 완료해주시면 이용일 3일전 문자메시지를 통해 안내사항이 발송됩니다!<br>
+          @우리끼리놀이터 카톡 채팅창 메뉴바를 통해 룸 안내사항 및 비밀번호 글을 확인해주세요!
+        </p>
+      </div>
       <a class="blog-link-card" href="https://m.blog.naver.com/ournoriteo/223503538383" target="_blank" rel="noopener">
         <div><span>🚗 1·2호점 위치 &amp; 주차 안내</span><span class="sub">출구별 도보 경로 및 주차장 정리</span></div><span>→</span>
       </a>
@@ -1529,9 +2022,171 @@ function restartReviewTimer() {
   reviewTimer = setInterval(() => stepReview(1), 4500);
 }
 
+const DEFAULT_CALENDAR = {
+  updatedAt: "2026-12-18 13:05",
+  b1: {
+    "2026-12-18": [[19, 24]],
+    "2026-12-19": [[0, 8], [12, 17], [18, 23]],
+    "2026-12-20": [[15, 21]],
+    "2026-12-21": [[18, 22]],
+    "2026-12-22": [[16, 22]],
+    "2026-12-23": [[14, 18], [19, 22]],
+    "2026-12-24": [[17, 23]],
+    "2026-12-25": [[12, 24]],
+    "2026-12-26": [[0, 8], [14, 23]],
+    "2026-12-27": [[12, 23]],
+    "2026-12-28": [[19, 23]],
+    "2026-12-29": [[11, 17], [18, 23]],
+    "2026-12-30": [[19, 22]],
+    "2026-12-31": [[23, 24]],
+    "2027-01-01": [[0, 8]],
+    "2027-01-02": [[11, 16]]
+  },
+  b2: {
+    "2026-12-18": [[16, 18], [19, 24]],
+    "2026-12-19": [[12, 24]],
+    "2026-12-20": [[0, 8], [12, 22]],
+    "2026-12-21": [[18, 23]],
+    "2026-12-22": [[17, 23]],
+    "2026-12-23": [[18, 24]],
+    "2026-12-24": [[0, 8], [16, 24]],
+    "2026-12-25": [[0, 2], [13, 24]],
+    "2026-12-26": [[0, 9], [14, 22]],
+    "2026-12-27": [[12, 22]],
+    "2026-12-28": [[18, 24]],
+    "2026-12-29": [[18, 23]],
+    "2026-12-30": [[19, 24]],
+    "2027-01-09": [[18, 23]],
+    "2027-01-16": [[14, 20]],
+    "2027-01-22": [[18, 22]],
+    "2027-01-25": [[18, 23]]
+  }
+};
+
+let calData = DEFAULT_CALENDAR;
+const CAL_MONTHS = [
+  { y: 2026, m: 12, label: "2026년 12월" },
+  { y: 2027, m: 1, label: "2027년 1월" }
+];
+let calMonthIdx = 0;
+let calSelected = { b1: "2026-12-18", b2: "2026-12-18" };
+
+function mergeIntervals(ivs) {
+  if (!ivs || !ivs.length) return [];
+  const sorted = ivs.slice().sort((a, b) => a[0] - b[0]);
+  const out = [sorted[0].slice()];
+  for (let i = 1; i < sorted.length; i++) {
+    const last = out[out.length - 1];
+    if (sorted[i][0] <= last[1]) last[1] = Math.max(last[1], sorted[i][1]);
+    else out.push(sorted[i].slice());
+  }
+  return out;
+}
+
+function fmtHour(h) {
+  if (h === 0) return "00:00";
+  if (h === 24) return "24:00";
+  return `${String(h).padStart(2, "0")}:00`;
+}
+
+function freeIntervals(busy) {
+  const m = mergeIntervals(busy);
+  const res = [];
+  let cur = 0;
+  for (const [s, e] of m) {
+    if (s > cur) res.push([cur, s]);
+    cur = Math.max(cur, e);
+  }
+  if (cur < 24) res.push([cur, 24]);
+  return res;
+}
+
+function renderCalBranch(branchKey, title, sub) {
+  const { y, m } = CAL_MONTHS[calMonthIdx];
+  const firstDow = new Date(y, m - 1, 1).getDay();
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const todayStr = "2026-12-18";
+  const branchMap = calData[branchKey] || {};
+  const sel = calSelected[branchKey];
+
+  let cellsHtml = "";
+  for (let i = 0; i < firstDow; i++) cellsHtml += `<div></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const isPast = ds < todayStr;
+    const busy = branchMap[ds] || [];
+    const cls = [
+      "cal-day-btn",
+      branchKey,
+      busy.length ? "has-busy" : "",
+      sel === ds ? "selected" : ""
+    ].filter(Boolean).join(" ");
+    cellsHtml += `<button class="${cls}" ${isPast ? "disabled" : ""} onclick="selectCalDay('${branchKey}','${ds}')"><span>${d}</span><span class="cal-day-dot"></span></button>`;
+  }
+
+  const selBusy = mergeIntervals(branchMap[sel] || []);
+  const selFree = freeIntervals(selBusy);
+  const busyHours = new Set();
+  selBusy.forEach(([s, e]) => { for (let h = s; h < e; h++) busyHours.add(h); });
+  let barHtml = "";
+  for (let h = 0; h < 24; h++) {
+    barHtml += `<div class="cal-hour-seg ${busyHours.has(h) ? `busy ${branchKey}` : ""}" title="${h}시~${h+1}시"></div>`;
+  }
+
+  const [sy, sm, sd] = sel.split("-").map(Number);
+  const dowNames = ["일", "월", "화", "수", "목", "금", "토"];
+  const dow = dowNames[new Date(sy, sm - 1, sd).getDay()];
+
+  document.getElementById(`cal-card-${branchKey}`).innerHTML = `
+    <div class="cal-card-head">
+      <span class="cal-card-title">${title}</span>
+      <span class="cal-card-sub">${sub}</span>
+    </div>
+    <div class="cal-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="cal-days">${cellsHtml}</div>
+    <div class="cal-detail">
+      <div class="cal-detail-date">${title} · ${sm}월 ${sd}일 (${dow})</div>
+      <div class="cal-timeline-bar">${barHtml}</div>
+      <div class="cal-hour-labels"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>
+      <div class="cal-slot-rows">
+        <div class="cal-slot-row"><span class="cal-slot-badge busy">예약 마감</span><span>${selBusy.length ? selBusy.map(([s, e]) => `${fmtHour(s)}~${fmtHour(e)}`).join(" · ") : "없음"}</span></div>
+        <div class="cal-slot-row"><span class="cal-slot-badge free">예약 가능</span><span>${selFree.length ? selFree.map(([s, e]) => `${fmtHour(s)}~${fmtHour(e)}`).join(" · ") : "전 시간 마감"}</span></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCalendar() {
+  document.getElementById("cal-month-label").textContent = CAL_MONTHS[calMonthIdx].label;
+  document.getElementById("cal-prev-btn").disabled = calMonthIdx === 0;
+  document.getElementById("cal-next-btn").disabled = calMonthIdx === CAL_MONTHS.length - 1;
+  document.getElementById("cal-updated-at").textContent = `(${calData.updatedAt} 기준)`;
+  renderCalBranch("b1", "1호점", "7층 711호");
+  renderCalBranch("b2", "2호점", "8층 802호");
+}
+
+function stepCalMonth(delta) {
+  calMonthIdx = Math.max(0, Math.min(CAL_MONTHS.length - 1, calMonthIdx + delta));
+  const { y, m } = CAL_MONTHS[calMonthIdx];
+  const def = calMonthIdx === 0 ? "2026-12-18" : `${y}-${String(m).padStart(2, "0")}-01`;
+  calSelected.b1 = def;
+  calSelected.b2 = def;
+  renderCalendar();
+}
+
+function selectCalDay(branchKey, ds) {
+  calSelected[branchKey] = ds;
+  renderCalendar();
+}
+
 (function init() {
   renderReviews();
   restartReviewTimer();
+  renderCalendar();
+  fetch("./calendar-data.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.b1 && d.b2) { calData = d; renderCalendar(); } })
+    .catch(() => {});
 })();
 </script>
 </body>
