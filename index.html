@@ -410,23 +410,72 @@ img { display: block; max-width: 100%; }
 .branch-compare-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 18px;
 }
 @media (min-width: 760px) {
   .branch-compare-grid { grid-template-columns: repeat(2, 1fr); }
 }
 .branch-card {
   background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 22px;
-  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
+  position: relative;
+  overflow: hidden;
 }
-.branch-card.b1 { border-top: 5px solid var(--coral); }
-.branch-card.b2 { border-top: 5px solid var(--teal); }
+.branch-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+}
+.branch-card.b1::before { background: linear-gradient(90deg, var(--coral), #FF8A65); }
+.branch-card.b2::before { background: linear-gradient(90deg, var(--teal), #2DD4BF); }
+.rec-block {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.rec-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.rec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rec-chip {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.b1 .rec-chip { background: var(--coral-soft); color: var(--coral); }
+.b2 .rec-chip { background: var(--teal-soft); color: var(--teal); }
+.diff-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 2px 0 -4px;
+}
+.btn-rec-badge {
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
 .branch-top {
   display: flex;
   align-items: center;
@@ -981,7 +1030,7 @@ img { display: block; max-width: 100%; }
         <div class="sum-ico c2">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6v11a3 3 0 0 0 6 0V6"/><path d="M4 6h16"/><path d="M12 3v3"/></svg>
         </div>
-        <div><strong>단독 화장실</strong><span>공간 내부 전용(2호점 분리)</span></div>
+        <div><strong>단독 화장실</strong><span>공간 내부 전용</span></div>
       </div>
       <div class="sum-card">
         <div class="sum-ico c3">
@@ -994,13 +1043,13 @@ img { display: block; max-width: 100%; }
 </header>
 
 <main class="container">
-  <!-- 1·2호점 한눈에 비교 & 예약 (카톡 링크 제외) -->
+  <!-- 1·2호점 비교 · 예약 (카톡 링크 제외) -->
   <section class="section" id="branches">
     <div class="sec-head">
       <div>
         <div class="eyebrow">ROOMS &amp; BOOKING</div>
-        <h2 class="sec-title">1·2호점 한눈에 비교하고 예약하기</h2>
-        <p class="sec-desc">두 호점 모두 75인치 스마트TV·닌텐도 스위치·보드게임·단독 화장실이 기본 제공됩니다.</p>
+        <h2 class="sec-title">1·2호점 비교 · 예약</h2>
+        <p class="sec-desc">아기자기한 소규모 모임은 1호점, 넓고 쾌적한 파티·강의는 2호점이 좋아요.</p>
       </div>
     </div>
 
@@ -1008,12 +1057,21 @@ img { display: block; max-width: 100%; }
       <!-- 1호점 카드 -->
       <article class="branch-card b1">
         <div class="branch-top">
-          <span class="branch-tag">1호점 · 신논현·강남 3분</span>
+          <span class="branch-tag">1호점 · 7층 711호</span>
           <span class="branch-rating"><span>★</span> 4.98 · 후기 293+</span>
         </div>
         <div>
-          <h3 class="branch-name">강남 우리끼리놀이터 1호점</h3>
-          <p class="branch-sub">한서그린빌리지 711호 · 스터디·소모임·보드게임 인기</p>
+          <h3 class="branch-name">아기자기한 소규모 모임 공간</h3>
+          <p class="branch-sub">신논현·강남역 도보 3분 · 최대 14인 · 포근하고 집중하기 좋은 분위기</p>
+        </div>
+        <div class="rec-block">
+          <div class="rec-label">이런 모임에 추천</div>
+          <div class="rec-chips">
+            <span class="rec-chip">🎮 스위치</span>
+            <span class="rec-chip">🎲 보드게임</span>
+            <span class="rec-chip">☕ 소모임</span>
+            <span class="rec-chip">💻 회의 · 스터디</span>
+          </div>
         </div>
         <div class="photo-box">
           <img id="b1-main" src="images/branch1-1.png" alt="우리끼리놀이터 1호점 대표 사진">
@@ -1023,31 +1081,37 @@ img { display: block; max-width: 100%; }
           <button class="thumb-btn" onclick="setBranchPhoto(1, 'images/branch1-2.png', this)"><img src="images/branch1-2.png" alt="1호점 2"></button>
           <button class="thumb-btn" onclick="setBranchPhoto(1, 'images/branch1-3.jpg', this)"><img src="images/branch1-3.jpg" alt="1호점 3"></button>
         </div>
-        <div class="spec-pills">
-          <span class="spec-pill">📐 30㎡</span>
-          <span class="spec-pill">👥 최소 4~최대 14인</span>
-          <span class="spec-pill">☕ 캡슐커피 무료</span>
-        </div>
+        <div class="diff-title">1호점만의 차이</div>
         <ul class="diff-list">
+          <li><span class="check-dot">✓</span><span><strong>아기자기하고 아늑한</strong> 소규모 모임·스터디 맞춤 구성</span></li>
           <li><span class="check-dot">✓</span><span><strong>독서·노트북 거치대 &amp; 이동식 화이트보드</strong> 구비</span></li>
-          <li><span class="check-dot">✓</span><span><strong>얼음정수기</strong>·전자레인지·식기류 완비</span></li>
+          <li><span class="check-dot">✓</span><span><strong>얼음정수기</strong> · 1인 1캡슐 커피 무료 제공</span></li>
           <li><span class="check-dot">✓</span><span>75인치 TV · 닌텐도 스위치 · 마샬 스피커 · 보드게임</span></li>
         </ul>
         <div class="branch-cta">
-          <a class="btn btn-coral" href="https://m.place.naver.com/place/1875186067/ticket" target="_blank" rel="noopener">네이버 1호점 예약</a>
-          <a class="btn btn-outline" href="https://www.spacecloud.kr/space/61030" target="_blank" rel="noopener">스페이스클라우드 1호점</a>
+          <a class="btn btn-coral" href="https://m.place.naver.com/place/1875186067/ticket" target="_blank" rel="noopener"><span class="btn-rec-badge">추천</span> 네이버 예약</a>
+          <a class="btn btn-outline" href="https://www.spacecloud.kr/space/61030" target="_blank" rel="noopener">스페이스클라우드 예약</a>
         </div>
       </article>
 
       <!-- 2호점 카드 -->
       <article class="branch-card b2">
         <div class="branch-top">
-          <span class="branch-tag">2호점 · 강남역 10번 1분</span>
+          <span class="branch-tag">2호점 · 8층 802호</span>
           <span class="branch-rating"><span>★</span> 4.99 · 후기 362+</span>
         </div>
         <div>
-          <h3 class="branch-name">강남 우리끼리놀이터 2호점</h3>
-          <p class="branch-sub">센터프라자 802호 · 파티·대규모 모임·반려동물 동반</p>
+          <h3 class="branch-name">넓고 쾌적한 파티 · 모임 공간</h3>
+          <p class="branch-sub">강남역 10번 출구 1분 · 최대 16인 · 여유로운 동선과 시원한 개방감</p>
+        </div>
+        <div class="rec-block">
+          <div class="rec-label">이런 모임에 추천</div>
+          <div class="rec-chips">
+            <span class="rec-chip">🎤 강의 · 세미나</span>
+            <span class="rec-chip">🎉 대규모 파티</span>
+            <span class="rec-chip">🎮 닌텐도 스위치</span>
+            <span class="rec-chip">🍷 와인 모임</span>
+          </div>
         </div>
         <div class="photo-box">
           <img id="b2-main" src="images/branch2-1.png" alt="우리끼리놀이터 2호점 대표 사진">
@@ -1057,19 +1121,16 @@ img { display: block; max-width: 100%; }
           <button class="thumb-btn" onclick="setBranchPhoto(2, 'images/branch2-2.jpg', this)"><img src="images/branch2-2.jpg" alt="2호점 2"></button>
           <button class="thumb-btn" onclick="setBranchPhoto(2, 'images/branch2-3.png', this)"><img src="images/branch2-3.png" alt="2호점 3"></button>
         </div>
-        <div class="spec-pills">
-          <span class="spec-pill">📐 33㎡</span>
-          <span class="spec-pill">👥 최소 4~최대 16인</span>
-          <span class="spec-pill">🐾 반려동물 동반 OK</span>
-        </div>
+        <div class="diff-title">2호점만의 차이</div>
         <ul class="diff-list">
-          <li><span class="check-dot">✓</span><span><strong>최대 16인</strong> 수용 가능한 더 넓은 파티 공간</span></li>
-          <li><span class="check-dot">✓</span><span>공간 내부 <strong>남/여 분리 화장실</strong> &amp; 1층 편의점</span></li>
-          <li><span class="check-dot">✓</span><span>75인치 TV · 닌텐도 스위치 · 마샬 스피커 · 노래방 마이크</span></li>
+          <li><span class="check-dot">✓</span><span><strong>최대 16인 수용</strong> 가능한 넓고 쾌적한 대형 테이블·좌석</span></li>
+          <li><span class="check-dot">✓</span><span>공간 내부 <strong>남/여 분리 화장실</strong> &amp; 건물 1층 GS25 편의점</span></li>
+          <li><span class="check-dot">✓</span><span>노래방 마이크 · 마샬 스피커 · <strong>반려동물 동반 가능</strong></span></li>
+          <li><span class="check-dot">✓</span><span>75인치 TV · 닌텐도 스위치 · 보드게임 · 파티용품</span></li>
         </ul>
         <div class="branch-cta">
-          <a class="btn btn-teal" href="https://m.place.naver.com/place/1875186067/ticket" target="_blank" rel="noopener">네이버 2호점 예약</a>
-          <a class="btn btn-outline" href="https://www.spacecloud.kr/space/62382" target="_blank" rel="noopener">스페이스클라우드 2호점</a>
+          <a class="btn btn-teal" href="https://m.place.naver.com/place/1875186067/ticket" target="_blank" rel="noopener"><span class="btn-rec-badge">추천</span> 네이버 예약</a>
+          <a class="btn btn-outline" href="https://www.spacecloud.kr/space/62382" target="_blank" rel="noopener">스페이스클라우드 예약</a>
         </div>
       </article>
     </div>
