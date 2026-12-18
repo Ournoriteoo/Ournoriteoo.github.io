@@ -451,14 +451,19 @@ img { display: block; max-width: 100%; }
 }
 .rec-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.rec-chips::-webkit-scrollbar { display: none; }
 .rec-chip {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
-  padding: 4px 10px;
+  padding: 4px 7px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .b1 .rec-chip { background: var(--coral-soft); color: var(--coral); }
 .b2 .rec-chip { background: var(--teal-soft); color: var(--teal); }
@@ -1069,9 +1074,9 @@ img { display: block; max-width: 100%; }
           <div class="rec-chips">
             <span class="rec-chip">🎮 스위치</span>
             <span class="rec-chip">🎲 보드게임</span>
-            <span class="rec-chip">📚 독서모임</span>
+            <span class="rec-chip">📚 독서</span>
             <span class="rec-chip">☕ 소모임</span>
-            <span class="rec-chip">💻 회의 · 스터디</span>
+            <span class="rec-chip">💻 회의·스터디</span>
           </div>
         </div>
         <div class="photo-box">
