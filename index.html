@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>우리끼리 놀이터 · 강남 1·2호점</title>
+<style>
+:root {
+  --bg: #FFFBF7;
+  --surface: #FFFFFF;
+  --surface-soft: #FFF2EA;
+  --ink: #1F1B24;
+  --ink-muted: #5F5968;
+  --line: #F1E5DC;
+  --forest: #FF6B4A;
+  --forest-soft: #FFF0EB;
+  --amber: #E8590C;
+  --amber-soft: #FFF3E6;
+  --shadow: 0 8px 24px rgba(31, 27, 36, 0.06);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17151C;
+    --surface: #221F2A;
+    --surface-soft: #2C2836;
+    --ink: #F8F5FA;
+    --ink-muted: #B8B0C2;
+    --line: #393445;
+    --forest: #FF856B;
+    --forest-soft: #382529;
+    --amber: #FFA94D;
+    --amber-soft: #36281E;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Sticky Top Nav */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 251, 247, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+@media (prefers-color-scheme: dark) {
+  .topnav { background: rgba(23, 21, 28, 0.92); }
+}
+.topnav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  color: var(--forest);
+  white-space: nowrap;
+}
+.nav-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.nav-pills::-webkit-scrollbar { display: none; }
+.nav-pill {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.nav-pill:active { opacity: 0.75; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(155deg, #FFF5EE 0%, #FFE9DC 55%, #FFF3E8 100%);
+  color: #1F1B24;
+  padding: 24px 0 26px;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+}
+@media (prefers-color-scheme: dark) {
+  .hero {
+    background: linear-gradient(155deg, #241F2E 0%, #2D2333 60%, #261E2C 100%);
+    color: #F8F5FA;
+  }
+}
+.hero-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  color: #E8590C;
+  border: 1px solid #FAD9C8;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  .hero-badge {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFA94D;
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+}
+.hero h1 {
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(25px, 5vw, 38px);
+  line-height: 1.24;
+  margin: 0 0 8px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: #FF6B4A;
+}
+.hero-sub {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0 0 16px;
+}
+.hero-sub strong { color: #E8590C; }
+@media (prefers-color-scheme: dark) {
+  .hero-sub strong { color: #FFA94D; }
+}
+
+/* Auto Slider Card */
+.hero-slider-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(31, 27, 36, 0.1);
+  background: #FFF2EA;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.hero-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 410px;
+  overflow: hidden;
+}
+.hero-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+.hero-dots {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.hero-dot.active {
+  width: 22px;
+  background: #FFFFFF;
+}
+.slider-caption {
+  margin: 8px 2px 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+/* Hero Kakao CTA Box */
+.hero-inquiry {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #FAD9C8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+@media (prefers-color-scheme: dark) {
+  .hero-inquiry {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+}
+@media (min-width: 600px) {
+  .hero-inquiry {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.hero-inquiry-text {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Quick Highlights Strip */
+.quick-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+@media (min-width: 560px) {
+  .quick-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 820px) {
+  .quick-strip { grid-template-columns: repeat(3, 1fr); }
+}
+.quick-pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04);
+}
+.quick-pill strong { color: var(--ink); }
+.quick-pill span.muted { color: var(--ink-muted); font-size: 12px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-naver { background: #03C75A; color: #FFFFFF; }
+.btn-kakao { background: #FEE500; color: #191919; }
+.btn-outline {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  width: 100%;
+}
+.btn-forest {
+  background: var(--forest);
+  color: #FFFFFF;
+  width: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  .btn-forest { color: #12261C; }
+}
+
+/* Sections */
+.section {
+  margin-top: 32px;
+  scroll-margin-top: 64px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--amber);
+  margin-bottom: 4px;
+  letter-spacing: 0.03em;
+}
+.sec-title {
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  letter-spacing: -0.03em;
+}
+.sec-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* Branch Switcher & Card */
+.branch-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.branch-tab {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 12px;
+  text-align: left;
+  min-height: 64px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+.branch-tab:active { transform: scale(0.98); }
+.branch-tab.active {
+  border-color: var(--forest);
+  background: var(--forest-soft);
+}
+.branch-tab .bt-name {
+  font-size: 16px;
+  font-weight: 800;
+  display: block;
+}
+.branch-tab.active .bt-name { color: var(--forest); }
+.branch-tab .bt-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  display: block;
+  margin-top: 2px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card-pad { padding: 18px; }
+
+.gallery-main {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--surface-soft);
+}
+.thumb-btn {
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 2px solid transparent;
+  opacity: 0.72;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+.thumb-btn.active {
+  border-color: var(--forest);
+  opacity: 1;
+}
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.branch-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.branch-head h3 {
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+}
+.branch-loc {
+  font-size: 14px;
+  color: var(--forest);
+  font-weight: 700;
+}
+.rating-pill {
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+.recommend-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.rec-tag {
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (min-width: 640px) {
+  .spec-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.spec-item {
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.spec-k { font-size: 12px; color: var(--ink-muted); display: block; }
+.spec-v { font-size: 14px; font-weight: 700; display: block; margin-top: 2px; }
+
+.amenity-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.chip {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.chip.highlight {
+  background: var(--forest-soft);
+  border-color: transparent;
+  color: var(--forest);
+}
+
+.booking-box {
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 14px;
+}
+.booking-box-note {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+.branch-cta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 600px) {
+  .branch-cta { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Gathering & Facilities Grid */
+.gather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .gather-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.gather-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+.gather-icon { font-size: 20px; display: block; margin-bottom: 6px; }
+.gather-card strong { display: block; font-size: 15px; margin-bottom: 3px; }
+.gather-card span { font-size: 13px; color: var(--ink-muted); }
+
+/* Reviews */
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .review-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px 16px;
+}
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.review-stars { color: #EAB308; font-weight: 800; }
+.review-card p { margin: 0; font-size: 14px; }
+
+/* Comparison Table */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.compare-table th, .compare-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.compare-table th {
+  background: var(--surface-soft);
+  font-weight: 700;
+  color: var(--ink-muted);
+  width: 26%;
+}
+.compare-table tr:last-child th,
+.compare-table tr:last-child td { border-bottom: 0; }
+
+/* Map & Parking */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 680px) {
+  .location-grid { grid-template-columns: 1fr 1fr; }
+}
+.addr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.copy-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--forest-soft);
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+}
+.map-frame {
+  width: 100%;
+  height: 240px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  display: block;
+  margin: 12px 0;
+}
+.map-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.map-links a { flex: 1 1 140px; }
+.walk-box {
+  margin-top: 12px;
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.walk-box strong { color: var(--ink); }
+
+.parking-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 600px) {
+  .parking-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.parking-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+.parking-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--forest-soft);
+  color: var(--forest);
+  margin-bottom: 6px;
+}
+.parking-card h3 { margin: 0 0 4px; font-size: 15px; }
+.parking-card p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+/* Blog Guides */
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.blog-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 15px;
+  min-height: 54px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.blog-link-card span.sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Accordion */
+.acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.acc-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.acc-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: left;
+}
+.acc-plus {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--forest);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.acc-item.open .acc-plus { transform: rotate(45deg); }
+.acc-body {
+  display: none;
+  padding: 12px 16px 14px;
+  font-size: 14px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+}
+.acc-item.open .acc-body { display: block; }
+.acc-body ul { margin: 0; padding-left: 18px; }
+.acc-body li + li { margin-top: 6px; }
+
+/* Footer */
+.footer {
+  margin-top: 32px;
+  padding: 20px 16px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="주요 메뉴">
+  <div class="topnav-inner">
+    <a class="brand" href="#">우리끼리 놀이터</a>
+    <div class="nav-pills">
+      <a class="nav-pill" href="#branches">1·2호점 예약</a>
+      <a class="nav-pill" href="#gathering">모임·시설</a>
+      <a class="nav-pill" href="#guide">이용 안내</a>
+      <a class="nav-pill" href="#location">오시는 길</a>
+      <a class="nav-pill" href="#parking">주차장</a>
+      <a class="nav-pill" href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">서초구 지역브랜드 대상 · 네이버 ★5.0 · 스페이스클라우드 ★4.99</div>
+    <h1>강남역 1분 · 신논현 3분<br><em>우리끼리 프라이빗</em> 모임공간</h1>
+    <p class="hero-sub"><strong>후기 750+ 평점 4.99</strong> · 스터디·회의부터 파티·보드게임·스위치까지 24시간 우리끼리 즐겨요!</p>
+
+    <div class="hero-slider-wrap">
+      <div class="hero-slider" id="hero-slider">
+        <div class="hero-track" id="hero-track">
+          <div class="hero-slide"><img src="images/hero-1.jpg" alt="친구들과 보드게임과 다과를 즐기는 모임 분위기"></div>
+          <div class="hero-slide"><img src="images/hero-2.jpg" alt="케이크와 조명이 어우러진 저녁 파티 분위기"></div>
+          <div class="hero-slide"><img src="images/hero-3.jpg" alt="노트북과 커피를 두고 진행하는 스터디 및 소규모 회의"></div>
+          <div class="hero-slide"><img src="images/hero-4.jpg" alt="대형 스마트TV로 게임과 영화를 즐기는 라운지"></div>
+        </div>
+        <div class="hero-dots">
+          <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="1번 사진"></button>
+          <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="2번 사진"></button>
+          <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="3번 사진"></button>
+          <button class="hero-dot" onclick="goHeroSlide(3)" aria-label="4번 사진"></button>
+        </div>
+      </div>
+    </div>
+    <p class="slider-caption">공간 분위기를 담은 이미지입니다. 실제 1·2호점 사진은 아래에서 확인하세요.</p>
+
+    <div class="hero-inquiry">
+      <p class="hero-inquiry-text">모든 문의는 카카오톡으로 주시면 빠르게 안내드리겠습니다❤️</p>
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_xjPpUG/chat" target="_blank" rel="noopener">카카오톡 문의하기</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 핵심 요약 스트립 -->
+  <div class="quick-strip">
+    <div class="quick-pill"><span>🚶</span><div><strong>초역세권 1~3분</strong><br><span class="muted">강남역 10번 · 신논현역 7·9번</span></div></div>
+    <div class="quick-pill"><span>👥</span><div><strong>4 ~ 16인 프라이빗</strong><br><span class="muted">1호점 최대 14인 · 2호점 최대 16인</span></div></div>
+    <div class="quick-pill"><span>🕐</span><div><strong>24시간 연중무휴</strong><br><span class="muted">시간당 · 한낮/올나잇 패키지</span></div></div>
+    <div class="quick-pill"><span>🎮</span><div><strong>75인치 TV · 스위치</strong><br><span class="muted">넷플·유튜브·조이콘 4개</span></div></div>
+    <div class="quick-pill"><span>🍕</span><div><strong>음식·주류 반입 OK</strong><br><span class="muted">정리 확인 후 보증금 즉시 반환</span></div></div>
+    <div class="quick-pill"><span>💸</span><div><strong>최대 15% 할인</strong><br><span class="muted">카톡 계좌이체 · 리뷰 이벤트</span></div></div>
+  </div>
+
+  <!-- 1·2호점 둘러보기 & 예약 (유일한 예약 허브) -->
+  <section class="section" id="branches">
+    <div class="eyebrow">ROOMS &amp; BOOKING</div>
+    <h2 class="sec-title">1·2호점 둘러보기 및 예약</h2>
+    <p class="sec-desc">원하시는 호점을 선택해 실제 공간 사진과 시설을 확인하고 바로 예약하세요.</p>
+
+    <div class="branch-tabs" role="tablist">
+      <button class="branch-tab active" data-branch="1" role="tab" aria-selected="true" onclick="selectBranch(1)">
+        <span class="bt-name">1호점 · 강남/신논현역</span>
+        <span class="bt-sub">도보 3분 · 최대 14명 · ★4.98</span>
+      </button>
+      <button class="branch-tab" data-branch="2" role="tab" aria-selected="false" onclick="selectBranch(2)">
+        <span class="bt-name">2호점 · 강남역 10번 출구</span>
+        <span class="bt-sub">도보 1분 · 최대 16명 · ★4.99</span>
+      </button>
+    </div>
+
+    <article class="card" id="branch-card">
+      <div class="gallery-main">
+        <img id="main-photo" src="images/branch1-1.png" alt="우리끼리 놀이터 실제 공간 사진">
+      </div>
+      <div class="gallery-thumbs" id="thumbs"></div>
+
+      <div class="card-pad">
+        <div class="branch-head">
+          <div>
+            <h3 id="b-title">강남 우리끼리놀이터 1호점</h3>
+            <div class="branch-loc" id="b-loc">강남/신논현역 도보 3분 · 지상 7층 (엘리베이터)</div>
+          </div>
+          <span class="rating-pill" id="b-rating">★ 4.98 (후기 293 · 좋아요 1,571)</span>
+        </div>
+
+        <div class="recommend-tags" id="b-tags"></div>
+        <div class="spec-grid" id="b-specs"></div>
+        <div class="amenity-list" id="b-amenities"></div>
+
+        <div class="booking-box">
+          <p class="booking-box-note">🟢 네이버 쿠폰(5,000원/10%) · 🔵 스페이스클라우드 쿠폰(1~2천원) · 🟡 카톡 계좌이체 최대 15% 할인</p>
+          <div class="branch-cta">
+            <a class="btn btn-naver" href="https://m.place.naver.com/place/1875186067/ticket" target="_blank" rel="noopener">네이버 예약하기</a>
+            <a id="b-book-link" class="btn btn-forest" href="https://www.spacecloud.kr/space/61030" target="_blank" rel="noopener">스페이스클라우드 예약</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_xjPpUG/chat" target="_blank" rel="noopener">카톡 문의 · 현금할인</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 이런 모임에 좋아요 & 시설 -->
+  <section class="section" id="gathering">
+    <div class="eyebrow">FOR YOUR GATHERING</div>
+    <h2 class="sec-title">이런 모임에 좋아요</h2>
+    <p class="sec-desc">방문자 후기에서 가장 만족도가 높은 활용법과 풀세팅 시설이에요.</p>
+    <div class="gather-grid">
+      <div class="gather-card"><span class="gather-icon">📚</span><strong>스터디 · 회의</strong><span>화이트보드·노트북 거치대·와이파이로 집중하기 좋아요.</span></div>
+      <div class="gather-card"><span class="gather-icon">🎂</span><strong>생일파티 · 신년회</strong><span>24시간 올나잇 패키지로 시간 걱정 없이 여유롭게 모여요.</span></div>
+      <div class="gather-card"><span class="gather-icon">🎮</span><strong>스위치 · 보드게임</strong><span>마리오카트·파티(조이콘 4개)와 인기 보드게임 완비!</span></div>
+      <div class="gather-card"><span class="gather-icon">🍷</span><strong>와인 · 소모임</strong><span>음식물·주류 자유 반입으로 눈치 보지 않고 대화해요.</span></div>
+      <div class="gather-card"><span class="gather-icon">🎤</span><strong>노래방 · 친목 모임</strong><span>2호점 노래방 마이크와 마샬 스피커로 분위기 UP!</span></div>
+      <div class="gather-card"><span class="gather-icon">🐾</span><strong>반려동물 동반 (2호점)</strong><span>2호점은 사랑하는 반려동물과도 함께 입실할 수 있어요.</span></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <table class="compare-table">
+        <tr>
+          <th>위치 · 면적</th>
+          <td><strong>1호점</strong> 30㎡ · 적정 12 / 최대 14명 (강남/신논현 3분)<br><strong>2호점</strong> 33㎡ · 적정 14 / 최대 16명 (강남역 10번 출구 1분)</td>
+        </tr>
+        <tr>
+          <th>공통 시설</th>
+          <td>75인치 스마트 TV(넷플·유튜브·티빙·쿠플), 닌텐도 스위치, 마샬 스피커, 보드게임 다수, 전자레인지·정수기·식기류</td>
+        </tr>
+        <tr>
+          <th>지점별 포인트</th>
+          <td><strong>1호점</strong> 1인 1 커피캡슐 무료(혼자 이용 시 무제한), 얼음정수기, 대형 화이트보드<br><strong>2호점</strong> 노래방 마이크, 1층 GS편의점, 남/여 화장실 구분, 반려동물 동반</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 실제 이용자 후기 -->
+  <section class="section">
+    <div class="eyebrow">REVIEWS</div>
+    <h2 class="sec-title">실제 이용자 후기</h2>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-meta"><span><strong>나예</strong> · 1호점</span><span class="review-stars">★★★★★ 5.0</span></div>
+        <p>"보드게임 종류도 다양하고 닌텐도도 있어서 시간 가는 줄 몰랐어요! 공간도 전체적으로 깔끔하고 화장실까지 깨끗해서 만족스러웠어요."</p>
+      </div>
+      <div class="review-card">
+        <div class="review-meta"><span><strong>ㅅㅣㅇㅡㄴ</strong> · 2호점</span><span class="review-stars">★★★★★ 5.0</span></div>
+        <p>"이 가격에 이 퀄리티의 파티룸을 이용할 수 있어서 감사했습니다! 회사 동기들과 연말 모임 가진 건데 다들 너무 좋다고 해주셨어요."</p>
+      </div>
+      <div class="review-card">
+        <div class="review-meta"><span><strong>dlfna</strong> · 2호점</span><span class="review-stars">★★★★★ 5.0</span></div>
+        <p>"TV도 크고 보드게임·스위치도 있어서 놀기 딱이에요. 위치가 진짜 강남 중심인데 이 가격이면 짱이네요 감사합니다."</p>
+      </div>
+      <div class="review-card">
+        <div class="review-meta"><span><strong>주우</strong> · 2호점</span><span class="review-stars">★★★★★ 5.0</span></div>
+        <p>"깨끗하고 관리가 잘되어 있어요. 무엇보다 방이 따뜻해서 너무 좋았고 앞으로도 기회 되면 다시 이용하고 싶네요!"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이용 안내 (블로그 내용 포함) -->
+  <section class="section" id="guide">
+    <div class="eyebrow">HOW TO USE</div>
+    <h2 class="sec-title">예약부터 퇴실까지, 이용 안내</h2>
+    <div class="acc-list">
+      <div class="acc-item open">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>01 · 입실 &amp; 비밀번호 확인</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="acc-body">
+          <ul>
+            <li>정시에 노크 후 입실, 퇴실 시간 5분 전 정리해 주세요. (전 타임이 비었을 경우 단골 고객은 미리 입실 가능)</li>
+            <li><strong>비밀번호 확인:</strong> 카카오톡 채널 <strong>@우리끼리놀이터</strong> 채팅창 하단 메뉴바에서 호점별 비밀번호와 상세 안내를 바로 확인하실 수 있어요.</li>
+            <li>내부 쾌적함을 위해 입실 후 실내화 착용을 부탁드려요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>02 · 음식·주류 &amp; 보증금 즉시 반환</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="acc-body">
+          <ul>
+            <li>음식물·주류 반입 시 청소/설거지 보증금(평일 1만 원 / 주말·공휴일 3만 원)이 적용됩니다. 간단한 음료·다과는 보증금이 없어요.</li>
+            <li>닌텐도 스위치 대여 시 보증금 5만 원이 별도 적용됩니다.</li>
+            <li><strong>즉시 환급:</strong> 설거지·분리수거(음식물·대형 쓰레기는 1층 배출)·자리 원상복구·전원 OFF 후 정리 사진(방 전체·쓰레기통·싱크대, 스위치는 칩 보관함·충전거치대 사진)을 카톡으로 보내주시면 확인 즉시 반환해 드려요!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>03 · 리뷰 이벤트 &amp; 계좌이체 할인</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>리뷰 이벤트:</strong> 별 5개 + 찜 + 포토 리뷰 작성 시 <strong>1시간 연장</strong> 또는 <strong>예약금 10% 페이백(최대 3,000원)</strong>! (패키지·주말 6만원 이하·12월 극성수기 주말·현금예약 제외)</li>
+            <li><strong>계좌이체 할인:</strong> 8인 이상 또는 정기구독 <strong>15% 할인</strong>, 그 외 <strong>10% 할인</strong> (카톡 @우리끼리놀이터로 문의해 주세요).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>04 · TV 미러링 &amp; 취소·환불 규정</span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>무선 미러링:</strong> 갤럭시(Smart View), 유튜브 앱(화면 전송), 노트북(윈도우키+K) 연결 가능! HDMI 5M 선과 C타입 커넥터도 있어요.</li>
+            <li><strong>미성년자 이용:</strong> 밤 10시까지는 이용 가능하며 22시 이후에는 보호자 동의서 및 통화 확인이 필수입니다. (22:00~06:00 이용 제한)</li>
+            <li><strong>환불 기준:</strong> 이용 7일 전까지 100% / 6일 전 70% / 5일 전 50% / 4일 전 30% / <strong>이용 3일 전~당일 환불 불가</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오시는 길 & 주차 -->
+  <section class="section" id="location">
+    <div class="eyebrow">LOCATION</div>
+    <h2 class="sec-title">오시는 길</h2>
+    <div class="location-grid">
+      <div class="card card-pad">
+        <div>
+          <strong style="font-size:16px;">강남 우리끼리놀이터 1호점</strong>
+          <p style="margin:3px 0 0;font-size:14px;color:var(--ink-muted);user-select:text;-webkit-user-select:text;">서울특별시 서초구 강남대로65길 12 한서그린빌리지 711호</p>
+        </div>
+        <div class="walk-box">
+          <strong>도보 안내:</strong> 강남역 10번 출구·신논현역 7·9번 출구에서 직진 → 올리브영 골목 진입 후 2블럭 직진 (1층 '사람사는이야기' 건물 7층)
+        </div>
+        <div class="map-links">
+          <a class="btn btn-outline" href="https://place.map.kakao.com/10938788" target="_blank" rel="noopener">카카오맵</a>
+          <a class="btn btn-outline" href="https://maps.google.com/?cid=13405756786525407312" target="_blank" rel="noopener">구글 지도</a>
+          <a class="btn btn-outline" href="https://m.place.naver.com/place/1875186067" target="_blank" rel="noopener">네이버 플레이스</a>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div>
+          <strong style="font-size:16px;">강남 우리끼리놀이터 2호점</strong>
+          <p style="margin:3px 0 0;font-size:14px;color:var(--ink-muted);user-select:text;-webkit-user-select:text;">서울특별시 서초구 강남대로61길 10, 802호 (센터프라자)</p>
+        </div>
+        <div class="walk-box">
+          <strong>도보 안내:</strong> 강남역 10번 출구에서 약 100m 직진 → 삼성스토어 왼쪽 골목 진입 후 200m 직진 (1층 'GS편의점' 건물 8층)
+        </div>
+        <div class="map-links">
+          <a class="btn btn-outline" href="https://place.map.kakao.com/10555482" target="_blank" rel="noopener">카카오맵</a>
+          <a class="btn btn-outline" href="https://maps.google.com/?cid=14755706792557673229" target="_blank" rel="noopener">구글 지도</a>
+          <a class="btn btn-outline" href="https://m.place.naver.com/place/1875186067" target="_blank" rel="noopener">네이버 플레이스</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="parking">
+    <div class="eyebrow">PARKING</div>
+    <h2 class="sec-title">인근 유료주차장</h2>
+    <p class="sec-desc">건물 내 주차는 불가합니다. 도보권 인근 주차장을 이용해 주세요.</p>
+    <div class="parking-grid">
+      <div class="parking-card">
+        <span class="parking-tag">평일 추천 · 도보 1분</span>
+        <h3>경동유료주차장</h3>
+        <p>30분 3,000원 · 60분 6,000원<br>당일권 70,000원</p>
+      </div>
+      <div class="parking-card">
+        <span class="parking-tag">짧은 주차 추천</span>
+        <h3>강남역 네미시스 주차장</h3>
+        <p>최초 30분 2,000원 · 10분당 1,000원<br>일일권 40,000원</p>
+      </div>
+      <div class="parking-card">
+        <span class="parking-tag">어플 예약 추천</span>
+        <h3>오퍼스407 주차장 (기계식)</h3>
+        <p>'모두의주차장' 앱 예약 가능<br>이용 시간·차종 조건 앱 내 확인</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 공식 블로그 가이드 & FAQ -->
+  <section class="section" id="faq">
+    <div class="eyebrow">BLOG &amp; FAQ</div>
+    <h2 class="sec-title">공식 블로그 안내 가이드</h2>
+    <div class="blog-grid">
+      <a class="blog-link-card" href="https://m.blog.naver.com/ournoriteo/224049633498" target="_blank" rel="noopener">
+        <div><span>🎉 우리끼리놀이터 브랜드 스토리</span><span class="sub">스터디·파티 올인원 공간 소개</span></div><span>→</span>
+      </a>
+      <a class="blog-link-card" href="https://m.blog.naver.com/ournoriteo/223503538383" target="_blank" rel="noopener">
+        <div><span>🚗 1·2호점 위치 &amp; 주차 안내</span><span class="sub">출구별 도보 경로 및 주차장 정리</span></div><span>→</span>
+      </a>
+      <a class="blog-link-card" href="https://m.blog.naver.com/ournoriteo/223503472717" target="_blank" rel="noopener">
+        <div><span>📋 1호점 이용 안내 및 주의사항</span><span class="sub">보증금 환급·쓰레기 정리 절차</span></div><span>→</span>
+      </a>
+      <a class="blog-link-card" href="https://m.blog.naver.com/ournoriteo/223876551469" target="_blank" rel="noopener">
+        <div><span>📋 2호점 이용 안내 및 주의사항</span><span class="sub">2호점 입퇴실·보증금 안내</span></div><span>→</span>
+      </a>
+      <a class="blog-link-card" href="https://m.blog.naver.com/ournoriteo/223512216516" target="_blank" rel="noopener">
+        <div><span>❓ 1호점 자주 묻는 질문 (FAQ)</span><span class="sub">테이블·1~3인·단골 미리입실 등</span></div><span>→</span>
+      </a>
+      <a class="blog-link-card" href="https://m.blog.naver.com/ournoriteo/223876570698" target="_blank" rel="noopener">
+        <div><span>❓ 2호점 자주 묻는 질문 (FAQ)</span><span class="sub">스마트TV 미러링·HDMI·식기류</span></div><span>→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><strong>강남 우리끼리놀이터 스터디룸 파티룸</strong> · 사업자등록번호 567-42-01161</div>
+    <div style="margin-top:4px;">1호점 서울 서초구 강남대로65길 12 한서그린빌리지 711호 · 2호점 강남대로61길 10 센터프라자 802호</div>
+  </footer>
+</main>
+
+<script>
+const BRANCHES = {
+  1: {
+    title: "강남 우리끼리놀이터 1호점",
+    loc: "강남/신논현역 도보 3분 · 지상 7층 (엘리베이터 있음)",
+    rating: "★ 4.98 (후기 293 · 좋아요 1,571)",
+    tags: ["스터디 · 회의", "보드게임 · 스위치", "1인 1 커피캡슐 무료"],
+    specs: [
+      { k: "수용 인원", v: "최소 4명 ~ 최대 14명" },
+      { k: "공간 면적", v: "30㎡ (단독 멀티룸)" },
+      { k: "운영 시간", v: "0~24시 (최소 2시간)" },
+      { k: "호점 위치", v: "한서그린빌리지 711호" }
+    ],
+    amenities: [
+      { label: "75인치 스마트TV", hi: true },
+      { label: "닌텐도 스위치", hi: true },
+      { label: "1인 1 커피캡슐 무료", hi: true },
+      { label: "얼음정수기", hi: false },
+      { label: "노트북·독서 거치대", hi: false },
+      { label: "대형 화이트보드", hi: false },
+      { label: "마샬 스피커", hi: false },
+      { label: "보드게임 다수", hi: false },
+      { label: "음식물·주류 반입", hi: false },
+      { label: "내부 화장실", hi: false }
+    ],
+    photos: [
+      "images/branch1-1.png",
+      "images/branch1-2.png",
+      "images/branch1-3.jpg"
+    ],
+    bookUrl: "https://www.spacecloud.kr/space/61030",
+    addr: "서울특별시 서초구 강남대로65길 12 한서그린빌리지 711호",
+    walk: "<strong>도보 안내:</strong> 강남역 10번 출구·신논현역 7·9번 출구에서 직진 → 올리브영 골목 진입 후 2블럭 직진 (1층 '사람사는이야기' 건물 7층)",
+    coords: "37.500496,127.024795,16",
+    kakaoUrl: "https://place.map.kakao.com/10938788",
+    googleUrl: "https://maps.google.com/?cid=13405756786525407312"
+  },
+  2: {
+    title: "강남 우리끼리놀이터 2호점",
+    loc: "강남역 10번 출구 도보 1분 · 지상 8층 (1층 GS편의점)",
+    rating: "★ 4.99 (후기 362 · 좋아요 1,443)",
+    tags: ["파티 · 생일 · 회식", "노래방 마이크", "반려동물 동반 가능"],
+    specs: [
+      { k: "수용 인원", v: "최소 4명 ~ 최대 16명" },
+      { k: "공간 면적", v: "33㎡ (단독 멀티룸)" },
+      { k: "운영 시간", v: "0~24시 (최소 2시간)" },
+      { k: "호점 위치", v: "센터프라자 802호" }
+    ],
+    amenities: [
+      { label: "75인치 스마트TV", hi: true },
+      { label: "닌텐도 스위치", hi: true },
+      { label: "노래방 마이크", hi: true },
+      { label: "반려동물 동반 가능", hi: true },
+      { label: "1층 GS편의점", hi: false },
+      { label: "남/여 화장실 구분", hi: false },
+      { label: "마샬 스피커", hi: false },
+      { label: "보드게임 다수", hi: false },
+      { label: "음식물·주류 반입", hi: false },
+      { label: "내부 화장실", hi: false }
+    ],
+    photos: [
+      "images/branch2-1.png",
+      "images/branch2-2.jpg",
+      "images/branch2-3.png"
+    ],
+    bookUrl: "https://www.spacecloud.kr/space/62382",
+    addr: "서울특별시 서초구 강남대로61길 10 센터프라자 802호",
+    walk: "<strong>도보 안내:</strong> 강남역 10번 출구에서 약 100m 직진 → 삼성스토어 왼쪽 골목 진입 후 200m 직진 (1층 'GS편의점' 건물 8층)",
+    coords: "37.499283,127.025482,16",
+    kakaoUrl: "https://place.map.kakao.com/10555482",
+    googleUrl: "https://maps.google.com/?cid=14755706792557673229"
+  }
+};
+
+let currentBranch = 1;
+let heroIdx = 0;
+const HERO_COUNT = 4;
+let heroTimer = null;
+
+function goHeroSlide(idx) {
+  heroIdx = ((idx % HERO_COUNT) + HERO_COUNT) % HERO_COUNT;
+  document.getElementById("hero-track").style.transform = `translateX(-${heroIdx * 100}%)`;
+  document.querySelectorAll(".hero-dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === heroIdx);
+  });
+  restartHeroTimer();
+}
+
+function restartHeroTimer() {
+  if (heroTimer) clearInterval(heroTimer);
+  heroTimer = setInterval(() => goHeroSlide(heroIdx + 1), 3500);
+}
+
+function selectBranch(id) {
+  currentBranch = id;
+  try { sessionStorage.setItem("woori_branch", String(id)); } catch (e) {}
+  const b = BRANCHES[id];
+
+  document.querySelectorAll(".branch-tab").forEach(btn => {
+    const active = Number(btn.dataset.branch) === id;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+
+  document.getElementById("b-title").textContent = b.title;
+  document.getElementById("b-loc").textContent = b.loc;
+  document.getElementById("b-rating").textContent = b.rating;
+  document.getElementById("b-book-link").href = b.bookUrl;
+
+  document.getElementById("b-tags").innerHTML = b.tags.map(t =>
+    `<span class="rec-tag">${t}</span>`
+  ).join("");
+
+  document.getElementById("b-specs").innerHTML = b.specs.map(s =>
+    `<div class="spec-item"><span class="spec-k">${s.k}</span><span class="spec-v">${s.v}</span></div>`
+  ).join("");
+
+  document.getElementById("b-amenities").innerHTML = b.amenities.map(a =>
+    `<span class="chip${a.hi ? ' highlight' : ''}">${a.label}</span>`
+  ).join("");
+
+  document.getElementById("main-photo").src = b.photos[0];
+  document.getElementById("thumbs").innerHTML = b.photos.map((src, idx) =>
+    `<button class="thumb-btn${idx === 0 ? ' active' : ''}" onclick="setPhoto('${src}', this)" aria-label="사진 ${idx + 1}">
+      <img src="${src}" alt="${b.title} 사진 ${idx + 1}">
+    </button>`
+  ).join("");
+}
+
+function setPhoto(src, btn) {
+  document.getElementById("main-photo").src = src;
+  document.querySelectorAll(".thumb-btn").forEach(el => el.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function toggleAcc(btn) {
+  btn.closest(".acc-item").classList.toggle("open");
+}
+
+(function initHeroSlider() {
+  const slider = document.getElementById("hero-slider");
+  let startX = 0;
+  slider.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+  slider.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) goHeroSlide(dx < 0 ? heroIdx + 1 : heroIdx - 1);
+  }, { passive: true });
+  restartHeroTimer();
+})();
+
+(function init() {
+  let saved = 1;
+  try {
+    const v = Number(sessionStorage.getItem("woori_branch"));
+    if (v === 1 || v === 2) saved = v;
+  } catch (e) {}
+  selectBranch(saved);
+})();
+</script>
+</body>
+</html>
