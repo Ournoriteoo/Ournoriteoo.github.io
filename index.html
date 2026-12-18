@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>우리끼리 놀이터 · 강남 1·2호점</title>
+<meta name="description" content="강남역 1분 · 신논현역 3분 프라이빗 단독 모임공간 우리끼리 놀이터 1·2호점. 75인치 스마트TV, 닌텐도 스위치, 보드게임, 24시간 스터디·파티룸 예약 및 이용 안내.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리끼리 놀이터 · 강남 1·2호점">
+<meta property="og:description" content="강남역 1분 · 신논현역 3분 프라이빗 단독 스터디룸·파티룸. 네이버·스페이스클라우드 예약 및 이용 안내.">
+<meta property="og:url" content="https://ournoriteoo.github.io/">
 <style>
 :root {
   --bg: #FFFBF7;
@@ -752,7 +757,63 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
+.acc-item.open {
+  border-color: var(--forest);
+  box-shadow: 0 6px 18px rgba(255, 107, 74, 0.10);
+}
+.guide-sub {
+  margin: -6px 0 14px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.guide-head-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.guide-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--forest-soft);
+  color: var(--forest);
+}
+.guide-blog-banner {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--forest-soft), var(--amber-soft));
+  border: 1px solid var(--forest);
+}
+.guide-blog-banner strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+.guide-blog-banner span {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.footer-links a:hover { color: var(--forest); }
 .acc-btn {
   width: 100%;
   min-height: 50px;
@@ -951,10 +1012,11 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   <section class="section" id="guide">
     <div class="eyebrow">HOW TO USE</div>
     <h2 class="sec-title">예약부터 퇴실까지, 이용 안내</h2>
+    <p class="guide-sub">처음 오시는 분도 헤매지 않도록, 이용 핵심만 모았어요.</p>
     <div class="acc-list">
       <div class="acc-item open">
         <button class="acc-btn" onclick="toggleAcc(this)">
-          <span>01 · 입실 &amp; 비밀번호 확인</span>
+          <span class="guide-head-wrap"><span>01 · 입실 &amp; 비밀번호 안내</span><span class="guide-pill">카톡 메뉴바에서 비번 확인</span></span>
           <span class="acc-plus">+</span>
         </button>
         <div class="acc-body">
@@ -968,26 +1030,39 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
       <div class="acc-item">
         <button class="acc-btn" onclick="toggleAcc(this)">
-          <span>02 · 음식·주류 &amp; 보증금 즉시 반환</span>
+          <span class="guide-head-wrap"><span>02 · 음식 · 주류 &amp; 보증금 반환</span><span class="guide-pill">배달·포장·술 OK · 퇴실 즉시 반환</span></span>
           <span class="acc-plus">+</span>
         </button>
         <div class="acc-body">
           <ul>
             <li>음식물·주류 반입 시 청소/설거지 보증금(평일 1만 원 / 주말·공휴일 3만 원)이 적용됩니다. 간단한 음료·다과는 보증금이 없어요.</li>
             <li>닌텐도 스위치 대여 시 보증금 5만 원이 별도 적용됩니다.</li>
-            <li><strong>즉시 환급:</strong> 설거지·분리수거(음식물·대형 쓰레기는 1층 배출)·자리 원상복구·전원 OFF 후 정리 사진(방 전체·쓰레기통·싱크대, 스위치는 칩 보관함·충전거치대 사진)을 카톡으로 보내주시면 확인 즉시 반환해 드려요!</li>
+            <li><strong>즉시 환급:</strong> 설거지·분리수거·정리 후 사진(방 전체·쓰레기통·싱크대, 스위치는 칩 보관함·충전거치대 사진)을 카톡으로 보내주시면 확인 즉시 반환해 드려요!</li>
           </ul>
         </div>
       </div>
 
       <div class="acc-item">
         <button class="acc-btn" onclick="toggleAcc(this)">
-          <span>03 · 리뷰 이벤트 &amp; 계좌이체 할인</span>
+          <span class="guide-head-wrap"><span>03 · 쓰레기 분리 &amp; 퇴실 정리</span><span class="guide-pill">설거지 · 분리수거 필수</span></span>
           <span class="acc-plus">+</span>
         </button>
         <div class="acc-body">
           <ul>
-            <li><strong>리뷰 이벤트:</strong> 별 5개 + 찜 + 포토 리뷰 작성 시 <strong>1시간 연장</strong> 또는 <strong>예약금 10% 페이백(최대 3,000원)</strong>! (패키지·주말 6만원 이하·12월 극성수기 주말·현금예약 제외)</li>
+            <li>다음 이용자를 위해 사용한 식기류 설거지, 물품 원상복귀, 냉난방기·조명·TV 전원 OFF를 부탁드려요.</li>
+            <li>일반/재활용 쓰레기는 종류별로 분리해 주시고, 음식물·대형 쓰레기는 1층 안내 위치에 배출해 주세요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="guide-head-wrap"><span>04 · 인원·시간 변경 &amp; 할인</span><span class="guide-pill">당일 인원 추가 가능 · 계좌이체 10~15% 할인</span></span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="acc-body">
+          <ul>
+            <li>예약 확정 후 인원 차감에 따른 부분 환불은 불가하므로, 예상 최소 인원으로 예약 후 당일 추가해 주시는 편이 좋아요.</li>
             <li><strong>계좌이체 할인:</strong> 8인 이상 또는 정기구독 <strong>15% 할인</strong>, 그 외 <strong>10% 할인</strong> (카톡 @우리끼리놀이터로 문의해 주세요).</li>
           </ul>
         </div>
@@ -995,17 +1070,37 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
       <div class="acc-item">
         <button class="acc-btn" onclick="toggleAcc(this)">
-          <span>04 · TV 미러링 &amp; 취소·환불 규정</span>
+          <span class="guide-head-wrap"><span>05 · 리뷰 이벤트 &amp; TV 미러링</span><span class="guide-pill">1시간 연장 또는 10% 페이백</span></span>
           <span class="acc-plus">+</span>
         </button>
         <div class="acc-body">
           <ul>
+            <li><strong>리뷰 이벤트:</strong> 별 5개 + 찜 + 포토 리뷰 작성 시 <strong>1시간 연장</strong> 또는 <strong>예약금 10% 페이백(최대 3,000원)</strong>! (패키지·주말 6만원 이하·12월 극성수기 주말·현금예약 제외)</li>
             <li><strong>무선 미러링:</strong> 갤럭시(Smart View), 유튜브 앱(화면 전송), 노트북(윈도우키+K) 연결 가능! HDMI 5M 선과 C타입 커넥터도 있어요.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span class="guide-head-wrap"><span>06 · 미성년자 이용 &amp; 환불 규정</span><span class="guide-pill">22시 이후 보호자 동의서 필수</span></span>
+          <span class="acc-plus">+</span>
+        </button>
+        <div class="acc-body">
+          <ul>
             <li><strong>미성년자 이용:</strong> 밤 10시까지는 이용 가능하며 22시 이후에는 보호자 동의서 및 통화 확인이 필수입니다. (22:00~06:00 이용 제한)</li>
             <li><strong>환불 기준:</strong> 이용 7일 전까지 100% / 6일 전 70% / 5일 전 50% / 4일 전 30% / <strong>이용 3일 전~당일 환불 불가</strong>.</li>
           </ul>
         </div>
       </div>
+    </div>
+
+    <div class="guide-blog-banner">
+      <div>
+        <strong>📖 1·2호점 공식 블로그 전체 안내 바로가기</strong>
+        <span>사진으로 보는 길 안내·주차장·세부 이용 수칙을 블로그에서 바로 확인하세요.</span>
+      </div>
+      <a class="btn btn-primary" href="https://m.blog.naver.com/ournoriteo" target="_blank" rel="noopener">공식 블로그 열기 ↗</a>
     </div>
   </section>
 
@@ -1096,6 +1191,13 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   </section>
 
   <footer class="footer">
+    <div class="footer-links">
+      <a href="https://m.place.naver.com/place/1875186067/ticket" target="_blank" rel="noopener">네이버 예약</a>
+      <a href="https://www.spacecloud.kr/space/61030" target="_blank" rel="noopener">스페이스클라우드 1호점</a>
+      <a href="https://www.spacecloud.kr/space/62382" target="_blank" rel="noopener">스페이스클라우드 2호점</a>
+      <a href="https://pf.kakao.com/_xjPpUG/chat" target="_blank" rel="noopener">카카오톡 채널</a>
+      <a href="https://m.blog.naver.com/ournoriteo" target="_blank" rel="noopener">공식 블로그 (이용안내·주차)</a>
+    </div>
     <div><strong>강남 우리끼리놀이터 스터디룸 파티룸</strong> · 사업자등록번호 567-42-01161</div>
     <div style="margin-top:4px;">1호점 서울 서초구 강남대로65길 12 한서그린빌리지 711호 · 2호점 강남대로61길 10 센터프라자 802호</div>
   </footer>

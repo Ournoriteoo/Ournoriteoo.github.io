@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ournoriteoo.github.io/sitemap.xml
