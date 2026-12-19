@@ -1994,7 +1994,7 @@ function restartReviewTimer() {
 }
 
 const DEFAULT_CALENDAR = {
-  updatedAt: "2026-12-18 13:05",
+  updatedAt: "2026-12-20 08:38",
   b1: {
     "2026-12-18": [[19, 24]],
     "2026-12-19": [[0, 8], [12, 17], [18, 23]],
@@ -2011,11 +2011,14 @@ const DEFAULT_CALENDAR = {
     "2026-12-30": [[19, 22]],
     "2026-12-31": [[23, 24]],
     "2027-01-01": [[0, 8]],
-    "2027-01-02": [[11, 16]]
+    "2027-01-02": [[11, 16]],
+    "2027-01-09": [[13, 18]],
+    "2027-01-15": [[13, 16]],
+    "2027-01-29": [[19, 24]]
   },
   b2: {
     "2026-12-18": [[16, 18], [19, 24]],
-    "2026-12-19": [[12, 24]],
+    "2026-12-19": [[0, 2], [12, 24]],
     "2026-12-20": [[0, 8], [12, 22]],
     "2026-12-21": [[18, 23]],
     "2026-12-22": [[17, 23]],
@@ -2027,20 +2030,28 @@ const DEFAULT_CALENDAR = {
     "2026-12-28": [[18, 24]],
     "2026-12-29": [[18, 23]],
     "2026-12-30": [[19, 24]],
+    "2026-12-31": [[23, 24]],
+    "2027-01-01": [[0, 8]],
     "2027-01-09": [[18, 23]],
     "2027-01-16": [[14, 20]],
     "2027-01-22": [[18, 22]],
-    "2027-01-25": [[18, 23]]
+    "2027-01-25": [[17, 23]]
   }
 };
+
+function kstTodayStr() {
+  const n = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  return `${n.getUTCFullYear()}-${String(n.getUTCMonth() + 1).padStart(2, "0")}-${String(n.getUTCDate()).padStart(2, "0")}`;
+}
 
 let calData = DEFAULT_CALENDAR;
 const CAL_MONTHS = [
   { y: 2026, m: 12, label: "2026년 12월" },
   { y: 2027, m: 1, label: "2027년 1월" }
 ];
-let calMonthIdx = 0;
-let calSelected = { b1: "2026-12-18", b2: "2026-12-18" };
+const CAL_TODAY = kstTodayStr();
+let calMonthIdx = Math.max(0, CAL_MONTHS.findIndex(x => `${x.y}-${String(x.m).padStart(2, "0")}` === CAL_TODAY.slice(0, 7)));
+let calSelected = { b1: CAL_TODAY, b2: CAL_TODAY };
 
 function mergeIntervals(ivs) {
   if (!ivs || !ivs.length) return [];
@@ -2076,7 +2087,7 @@ function renderCalBranch(branchKey, title, sub) {
   const { y, m } = CAL_MONTHS[calMonthIdx];
   const firstDow = new Date(y, m - 1, 1).getDay();
   const daysInMonth = new Date(y, m, 0).getDate();
-  const todayStr = "2026-12-18";
+  const todayStr = kstTodayStr();
   const branchMap = calData[branchKey] || {};
   const sel = calSelected[branchKey];
 
@@ -2140,7 +2151,9 @@ function renderCalendar() {
 function stepCalMonth(delta) {
   calMonthIdx = Math.max(0, Math.min(CAL_MONTHS.length - 1, calMonthIdx + delta));
   const { y, m } = CAL_MONTHS[calMonthIdx];
-  const def = calMonthIdx === 0 ? "2026-12-18" : `${y}-${String(m).padStart(2, "0")}-01`;
+  const ym = `${y}-${String(m).padStart(2, "0")}`;
+  const today = kstTodayStr();
+  const def = ym === today.slice(0, 7) ? today : `${ym}-01`;
   calSelected.b1 = def;
   calSelected.b2 = def;
   renderCalendar();
@@ -2155,10 +2168,19 @@ function selectCalDay(branchKey, ds) {
   renderReviews();
   restartReviewTimer();
   renderCalendar();
-  fetch("./calendar-data.json", { cache: "no-store" })
+  fetch("./calendar-data.json?t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d && d.b1 && d.b2) { calData = d; renderCalendar(); } })
-    .catch(() => {});
+    .then(d => {
+      if (d && d.b1 && d.b2) { calData = d; renderCalendar(); return; }
+      return fetch("https://ournoriteoo.github.io/calendar-data.json?t=" + Date.now(), { cache: "no-store" })
+        .then(r2 => r2.ok ? r2.json() : null)
+        .then(d2 => { if (d2 && d2.b1 && d2.b2) { calData = d2; renderCalendar(); } })
+        .catch(() => {});
+    })
+    .catch(() => fetch("https://ournoriteoo.github.io/calendar-data.json?t=" + Date.now(), { cache: "no-store" })
+      .then(r2 => r2.ok ? r2.json() : null)
+      .then(d2 => { if (d2 && d2.b1 && d2.b2) { calData = d2; renderCalendar(); } })
+      .catch(() => {}));
 })();
 </script>
 </body>
