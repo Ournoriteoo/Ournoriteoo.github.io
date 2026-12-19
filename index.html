@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FAF8F5">
 <meta name="naver-site-verification" content="48aa7d86aa5eab05c2e47506278e3dc21189024c" />
 <title>우리끼리 놀이터 · 강남 1·2호점</title>
 <meta name="description" content="강남역 1분 · 신논현역 3분 프라이빗 단독 모임공간 우리끼리 놀이터 1·2호점. 75인치 스마트TV, 닌텐도 스위치, 보드게임, 24시간 스터디·파티룸 예약 및 이용 안내.">
@@ -12,6 +14,7 @@
 <meta property="og:url" content="https://ournoriteoo.github.io/">
 <style>
 :root {
+  color-scheme: light only;
   --bg: #FAF8F5;
   --surface: #FFFFFF;
   --surface-soft: #F4EFE9;
@@ -33,28 +36,6 @@
 
   --shadow: 0 10px 28px rgba(24, 32, 50, 0.06);
   --radius: 20px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12151F;
-    --surface: #1B2030;
-    --surface-soft: #242A3D;
-    --ink: #F5F7FC;
-    --ink-muted: #A6B0C6;
-    --line: #2E364D;
-    --navy: #8EA4E8;
-    --navy-soft: #232A40;
-    --coral: #FF785A;
-    --coral-soft: #362223;
-    --teal: #2DD4BF;
-    --teal-soft: #183434;
-    --gold: #FBBF24;
-    --gold-soft: #352B17;
-    --red: #F87171;
-    --red-soft: #3B1D21;
-    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-  }
 }
 
 * { box-sizing: border-box; }
@@ -82,9 +63,6 @@ img { display: block; max-width: 100%; }
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
-}
-@media (prefers-color-scheme: dark) {
-  .topnav { background: rgba(18, 21, 31, 0.88); }
 }
 .topnav-inner {
   max-width: 1000px;
@@ -133,10 +111,6 @@ img { display: block; max-width: 100%; }
   background: var(--navy);
   color: #FFFFFF;
 }
-@media (prefers-color-scheme: dark) {
-  .nav-pill.cta { background: var(--coral); color: #FFFFFF; }
-}
-
 /* Container */
 .container {
   max-width: 1000px;
@@ -177,9 +151,6 @@ img { display: block; max-width: 100%; }
 .hero-badge.star {
   background: var(--gold-soft);
   color: #B45309;
-}
-@media (prefers-color-scheme: dark) {
-  .hero-badge.star { color: var(--gold); }
 }
 .hero h1 {
   margin: 0 0 10px;
@@ -1015,17 +986,6 @@ img { display: block; max-width: 100%; }
   border: 1px solid #C6EED3;
   color: #066C36;
 }
-@media (prefers-color-scheme: dark) {
-  .coupon-box {
-    background: linear-gradient(135deg, #182922 0%, #1B2030 100%);
-    border-color: #2A5B40;
-  }
-  .coupon-chip {
-    background: #1E3329;
-    border-color: #2E6B49;
-    color: #7BE4A7;
-  }
-}
 .btn-naver {
   background: #03C75A;
   color: #FFFFFF;
@@ -1215,12 +1175,6 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-@media (prefers-color-scheme: dark) {
-  .checkin-box {
-    background: linear-gradient(135deg, #2D1E22 0%, #1B2030 100%);
-    border-color: #6B3B35;
-  }
 }
 .checkin-box-head {
   display: flex;
