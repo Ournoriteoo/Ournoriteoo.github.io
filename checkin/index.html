@@ -380,7 +380,7 @@ strong { font-weight: 800; }
 .btn-accent { background: var(--accent); color: #FFFFFF; }
 .btn-navy { background: var(--navy); color: #FFFFFF; }
 .btn-kakao { background: #FEE500; color: #191600; }
-.btn-block { flex: 1 1 100%; }
+.btn-block { display: flex; flex: 1 1 100%; width: 100%; }
 
 /* 보증금 금액 */
 .deposit-grid {
@@ -893,7 +893,7 @@ strong { font-weight: 800; }
 
     '<footer class="foot">' +
       '<a class="btn btn-navy btn-block blog-btn" href="' + blogUrl + '" target="_blank" rel="noopener noreferrer">📖 공식 블로그에서 전체 안내 보기 ↗</a>' +
-      '<div class="foot-meta">' + esc(branch.fullName) + ' · 강남 우리끼리놀이터<br>사업자등록번호 567-42-01161</div>' +
+      '<div class="foot-meta">' + esc(branch.fullName) + ' · 사업자등록번호 567-42-01161<br>예약자 전용 입실 안내 페이지 · 검색 노출 없음(noindex)</div>' +
       '<span class="foot-test">[테스트 시안] 실제 운영 전 점검용 페이지입니다</span>' +
     '</footer>';
 
