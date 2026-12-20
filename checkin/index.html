@@ -656,6 +656,7 @@ strong { font-weight: 800; }
   font-size: 12.5px;
 }
 
+.tip-wide { grid-column: 1 / -1; }
 @media (min-width: 480px) {
   .tips { grid-template-columns: 1fr 1fr; }
 }
@@ -778,7 +779,7 @@ strong { font-weight: 800; }
   var blogUrl = "https://blog.naver.com/ournoriteo";
 
   var wifiHtml =
-    '<div class="tip">' +
+    '<div class="tip' + (branch.wifiIdAlt ? ' tip-wide' : '') + '">' +
       '<span class="tip-ico" aria-hidden="true">📶</span>' +
       '<div class="tip-body">' +
         '<span class="tip-title">와이파이</span>' +
