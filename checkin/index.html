@@ -470,6 +470,32 @@ strong { font-weight: 800; }
 }
 .alert .ico { flex: 0 0 auto; }
 
+/* 쓰레기통 비움 불필요 안내 */
+.nobin-box {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.nobin-box .ico { flex: 0 0 auto; }
+.nobin-box strong { font-weight: 900; }
+.nobin-box small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
 /* 팁 아이콘 그리드 */
 .tips {
   display: grid;
@@ -881,12 +907,13 @@ strong { font-weight: 800; }
       '</div>' +
 
       '<div class="block">' +
-        '<p class="block-title">🗑️ 음식물 쓰레기 안내</p>' +
+        '<p class="block-title">🗑️ 쓰레기 분리 · 배출 안내</p>' +
         '<ul class="list">' +
-          '<li><strong>일반 · 재활용</strong>(플라스틱·캔·병·종이)은 종류별로 분리해 <strong>공간 내부 쓰레기통</strong>에 담아 주세요.</li>' +
-          '<li><strong>음식물 쓰레기와 대형 쓰레기</strong>는 내부 음식물 봉투에 담아 <strong>건물 1층 지정 위치</strong>에 직접 배출해 주세요.</li>' +
+          '<li><strong>일반쓰레기와 재활용</strong>(플라스틱·캔·병·종이)은 종류별로 분리만 해서 <strong>공간 내부 쓰레기통</strong>에 담아 주세요.</li>' +
+          '<li><span class="em-accent">1층 직접 배출 대상:</span> <strong>음식물 쓰레기와 내부 쓰레기통에 들어가지 않는 대형 쓰레기만</strong> 건물 <strong>1층 지정 위치</strong>에 직접 배출해 주세요.</li>' +
           '<li>내부 흡연은 절대 금지(전자담배 포함)예요.</li>' +
         '</ul>' +
+        '<div class="nobin-box"><span class="ico" aria-hidden="true">✅</span><span>내부 <strong>재활용쓰레기통 · 일반쓰레기통은 따로 비우실 필요 없어요!</strong><small>밖에 내다 버리지 않으셔도 되고, 분리만 해서 담아 두시면 돼요.</small></span></div>' +
         '<div class="alert"><span class="ico" aria-hidden="true">⚠️</span><span>음식물 쓰레기를 1층 지정 위치에 미처리(미배출)하면 청소 보증금이 전액 차감돼요.</span></div>' +
       '</div>' +
     '</section>' +
