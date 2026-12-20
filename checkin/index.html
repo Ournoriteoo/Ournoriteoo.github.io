@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>우리끼리 놀이터 · 예약자 전용 입실 안내</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  color-scheme: light only;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-soft: #F4EFE9;
+  --ink: #182032;
+  --ink-muted: #5B6478;
+  --line: #E8E1D8;
+  --navy: #1C2541;
+  --navy-soft: #EEF1F8;
+  --coral: #FF5A36;
+  --coral-soft: #FFF0EC;
+  --teal: #0D9488;
+  --teal-soft: #E8F7F5;
+  --gold: #F59E0B;
+  --gold-soft: #FEF6E6;
+  --red: #DC2626;
+  --red-soft: #FEF2F2;
+  --shadow: 0 10px 28px rgba(24, 32, 50, 0.06);
+  --radius: 20px;
+
+  /* 호점별 강조색 (기본: 1호점 코랄) */
+  --accent: var(--coral);
+  --accent-soft: var(--coral-soft);
+  --accent-ink: #C2410C;
+}
+:root[data-branch="2"] {
+  --accent: var(--teal);
+  --accent-soft: var(--teal-soft);
+  --accent-ink: #0F766E;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  word-break: keep-all;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+strong { font-weight: 800; }
+
+/* 상단 바 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 248, 245, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 15.5px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--coral), var(--teal));
+  flex: 0 0 auto;
+}
+.topbar-note {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
+}
+
+/* 잠금 화면 */
+.gate-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 38px 22px 34px;
+  text-align: center;
+  margin-top: 12vh;
+}
+.gate-ico {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  background: var(--navy-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+.gate-card h1 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+}
+.gate-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+.gate-foot {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* 히어로 */
+.hero {
+  background:
+    radial-gradient(circle at 8% 10%, var(--accent-soft) 0%, transparent 55%),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 18px 18px;
+  margin-bottom: 14px;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  letter-spacing: -0.01em;
+}
+.chip-test {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+.chip-branch {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 6.4vw, 30px);
+  font-weight: 900;
+  line-height: 1.27;
+  letter-spacing: -0.035em;
+}
+.hero h1 .hl { color: var(--accent); }
+.hero-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.hero-sub strong { color: var(--ink); }
+
+/* 섹션 카드 */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 17px 16px 16px;
+  margin-bottom: 12px;
+  scroll-margin-top: 64px;
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.num {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.02em;
+  margin-top: 1px;
+}
+.card-head h2 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+.card-head .desc {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* 항목 */
+.block {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 13px 12px;
+  background: var(--surface);
+}
+.block + .block { margin-top: 9px; }
+.block.soft { background: var(--surface-soft); border-color: transparent; }
+.block.accent { background: var(--accent-soft); border-color: transparent; }
+.block-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--accent-ink);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.block p { margin: 0; font-size: 13.5px; line-height: 1.62; }
+.block .small { font-size: 12px; color: var(--ink-muted); margin-top: 5px; line-height: 1.55; }
+.addr {
+  font-size: 15.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.45 !important;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.kv {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 4px 0;
+}
+.kv + .kv { border-top: 1px dashed var(--line); }
+.kv dt {
+  flex: 0 0 74px;
+  color: var(--ink-muted);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.kv dd { margin: 0; flex: 1; font-weight: 600; }
+
+/* 도어락 박스 */
+.lock-box {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 15px 15px 14px;
+  margin-top: 9px;
+}
+.lock-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.lock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lock-code {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.lock-copy {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  transition: transform 0.12s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.lock-copy:active { transform: scale(0.97); }
+.lock-copy.done { background: #22C55E; color: #FFFFFF; }
+.lock-note {
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+.lock-note strong { color: #FFFFFF; }
+
+/* 버튼 */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn {
+  flex: 1 1 0;
+  min-width: 118px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-outline {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+}
+.btn-outline:hover { border-color: var(--ink-muted); }
+.btn-accent { background: var(--accent); color: #FFFFFF; }
+.btn-navy { background: var(--navy); color: #FFFFFF; }
+.btn-kakao { background: #FEE500; color: #191600; }
+.btn-block { flex: 1 1 100%; }
+
+/* 보증금 금액 */
+.deposit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 9px 0 0;
+}
+.deposit-cell {
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 10px 10px 9px;
+  text-align: center;
+}
+.deposit-cell .when {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 1px;
+}
+.deposit-cell .amount {
+  display: block;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.deposit-cell.hot {
+  background: var(--red-soft);
+  border-color: #FAD4D4;
+}
+.deposit-cell.hot .amount { color: var(--red); }
+.deposit-cell.hot .when { color: #B91C1C; }
+
+/* 리스트 */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  margin-bottom: 6px;
+}
+.list li:last-child { margin-bottom: 0; }
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.list.check li::before {
+  content: "✓";
+  width: auto;
+  height: auto;
+  background: none;
+  left: 0;
+  top: 0;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.75;
+}
+.list li strong { font-weight: 800; }
+.em-red { color: var(--red); font-weight: 800; }
+.em-accent { color: var(--accent-ink); font-weight: 800; }
+
+/* 경고 박스 */
+.alert {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--red-soft);
+  border: 1px solid #FAD4D4;
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-top: 9px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: #991B1B;
+  font-weight: 700;
+}
+.alert .ico { flex: 0 0 auto; }
+
+/* 팁 아이콘 그리드 */
+.tips {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.tip {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 12px;
+  background: var(--surface);
+}
+.tip-ico {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.tip-body { flex: 1; min-width: 0; }
+.tip-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 1px;
+}
+.tip-desc {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+.tip-desc strong { color: var(--ink); font-weight: 800; }
+.tip-desc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* 퇴실 사진 4곳 */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 9px 0 0;
+}
+.photo-cell {
+  border-radius: 12px;
+  background: var(--accent-soft);
+  padding: 9px 4px 8px;
+  text-align: center;
+  border: 1px solid transparent;
+}
+.photo-cell .pico { display: block; font-size: 18px; line-height: 1.3; }
+.photo-cell .ptxt {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+.step-note {
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* 푸터 */
+.foot {
+  text-align: center;
+  padding: 8px 4px 0;
+}
+.foot .blog-btn { margin-bottom: 14px; }
+.foot-meta {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+.foot-test {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+@media (min-width: 480px) {
+  .tips { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand"><span class="brand-dot"></span>우리끼리 놀이터</span>
+    <span class="topbar-note" id="top-note">예약자 전용</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 코드가 없거나 틀릴 때만 보이는 잠금 화면 -->
+  <section id="gate" class="gate-card" aria-live="polite">
+    <div class="gate-ico" aria-hidden="true">🔒</div>
+    <h1>예약자 전용 입실 안내</h1>
+    <p>예약자 전용 입실 안내 페이지입니다. 받으신 안내 문자 링크로 접속해 주세요.</p>
+    <p class="gate-foot">링크가 열리지 않으면 받으신 안내 문자를 다시 확인해 주세요.</p>
+  </section>
+
+  <!-- 코드가 맞을 때 JS로만 채워지는 입실 안내 -->
+  <div id="app" hidden></div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 호점별 데이터
+     - code: 테스트용 확인 코드 (실제 운영 시에는 충분히 긴 임의 코드로 교체)
+     - doorLock: 실제 비밀번호 적용 전 테스트 자리표시
+     - wifi/account: 확인된 것만 기재, 확인되지 않은 값은 placeholder */
+  var BRANCHES = {
+    "1": {
+      code: "wn1-2612",
+      no: "1",
+      name: "1호점",
+      fullName: "강남 우리끼리놀이터 1호점",
+      idx: "01",
+      building: "한서그린빌리지 7층 711호",
+      landmark: "1층 '사람사는이야기' 건물",
+      address: "서울특별시 서초구 강남대로65길 12 한서그린빌리지 711호",
+      walk: "강남역 10번·신논현역 7·9번 출구 직진 → 올리브영 골목 진입 후 2블럭",
+      subway: "강남역 10번 출구 · 신논현역 7·9번 출구 도보 약 3분",
+      kakaoMap: "https://place.map.kakao.com/10938788",
+      doorLock: "0000*",
+      doorLockPlaceholder: true,
+      wifiId: "our_noriteo",
+      wifiPw: "noriteo711",
+      wifiNote: "공식 블로그 안내 기준 · 변경 시 카톡 공지 확인",
+      account: null,
+      tv: "75인치 스마트TV · 넷플릭스·유튜브·쿠팡플레이 무료 · 미러링 지원",
+      cable: "HDMI 3.0m · C커넥터 구비 (기기는 개인 지참)",
+      games: "닌텐도 스위치 4종 · 보드게임 15종",
+      heater: "난방·에어컨 사용 후 전원 OFF (퇴실 시 전등·TV·게임기 모두 OFF)",
+      toilet: "공간 내부 남여공용 단독 화장실 · 건물 1층 공용 화장실은 비밀번호 *3482",
+      extraTip: null
+    },
+    "2": {
+      code: "wn2-2612",
+      no: "2",
+      name: "2호점",
+      fullName: "강남 우리끼리놀이터 2호점",
+      idx: "02",
+      building: "센터프라자 8층 802호",
+      landmark: "1층 GS25 편의점 건물",
+      address: "서울특별시 서초구 강남대로61길 10 센터프라자 802호",
+      walk: "강남역 10번 출구 도보 1분 → 삼성스토어 왼쪽 골목 진입 → 1층 GS25 편의점 건물 8층",
+      subway: "강남역 10번 출구 도보 1분",
+      kakaoMap: "https://place.map.kakao.com/10555482",
+      doorLock: "0000*",
+      doorLockPlaceholder: true,
+      wifiId: null,
+      wifiPw: null,
+      wifiNote: "확인 후 반영 예정 (테스트 자리표시)",
+      account: null,
+      tv: "75인치 스마트TV · 넷플릭스·유튜브·쿠팡플레이 무료 · 미러링 지원",
+      cable: "HDMI 5M · C커넥터 구비 (기기는 개인 지참)",
+      games: "닌텐도 스위치 5종 · 보드게임 11종",
+      heater: "온풍기 마련 · 리모컨은 리모컨함에 있어요. 사용 후 꼭 전원 OFF 후 퇴실",
+      toilet: "공간 내부 남여공용 단독 화장실",
+      extraTip: "에어컨 리모컨도 리모컨함에 있으며, 퇴실 시 꼭 전원 OFF"
+    }
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var r = (params.get("r") || "").trim();
+  var k = (params.get("k") || "").trim();
+  var branch = null;
+
+  if (r && k && Object.prototype.hasOwnProperty.call(BRANCHES, r)) {
+    if (BRANCHES[r].code === k) branch = BRANCHES[r];
+  }
+
+  if (!branch) {
+    /* 잘못된 접근: 잠금 화면만 표시, 내용은 아무것도 그리지 않음 */
+    document.documentElement.removeAttribute("data-branch");
+    document.getElementById("app").remove();
+    return;
+  }
+
+  document.documentElement.setAttribute("data-branch", branch.no);
+  document.getElementById("top-note").textContent = branch.name + " · 테스트 시안";
+  document.title = branch.name + " 입실 안내 · 우리끼리 놀이터";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var naverMap = "https://map.naver.com/p/search/" + encodeURIComponent(branch.address);
+  var kakaoChat = "https://pf.kakao.com/_xjPpUG/chat";
+  var blogUrl = "https://blog.naver.com/ournoriteo";
+
+  var wifiHtml;
+  if (branch.wifiId) {
+    wifiHtml =
+      '<div class="tip">' +
+        '<span class="tip-ico" aria-hidden="true">📶</span>' +
+        '<div class="tip-body">' +
+          '<span class="tip-title">와이파이</span>' +
+          '<p class="tip-desc">ID <code>' + esc(branch.wifiId) + '</code> · PW <code>' + esc(branch.wifiPw) + '</code></p>' +
+          '<p class="tip-desc" style="margin-top:3px;font-size:11.5px;">' + esc(branch.wifiNote) + '</p>' +
+        '</div>' +
+      '</div>';
+  } else {
+    wifiHtml =
+      '<div class="tip">' +
+        '<span class="tip-ico" aria-hidden="true">📶</span>' +
+        '<div class="tip-body">' +
+          '<span class="tip-title">와이파이</span>' +
+          '<p class="tip-desc"><strong>확인 후 반영 예정</strong> (테스트 자리표시) · 벽면 안내를 참고해 주세요.</p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  var extraTipHtml = branch.extraTip
+    ? '<div class="tip">' +
+        '<span class="tip-ico" aria-hidden="true">❄️</span>' +
+        '<div class="tip-body">' +
+          '<span class="tip-title">에어컨 리모컨</span>' +
+          '<p class="tip-desc">' + esc(branch.extraTip) + '</p>' +
+        '</div>' +
+      '</div>'
+    : '';
+
+  var app = document.getElementById("app");
+  app.innerHTML =
+    '<section class="hero">' +
+      '<div class="chip-row">' +
+        '<span class="chip chip-test">[테스트 시안]</span>' +
+        '<span class="chip chip-branch">' + esc(branch.name) + '</span>' +
+      '</div>' +
+      '<h1><span class="hl">' + esc(branch.name) + '</span> 입실 안내</h1>' +
+      '<p class="hero-sub"><strong>' + esc(branch.fullName) + '</strong> · 입실 전 아래 4가지만 확인해 주세요.</p>' +
+    '</section>' +
+
+    /* 01 도어락 비밀번호 & 위치 */
+    '<section class="card" id="sec-lock">' +
+      '<div class="card-head">' +
+        '<span class="num">01</span>' +
+        '<div><h2>도어락 비밀번호 &amp; 위치</h2><p class="desc">정시에 도착해 노크 후 입실해 주세요.</p></div>' +
+      '</div>' +
+
+      '<div class="lock-box">' +
+        '<div class="lock-label">🔐 ' + esc(branch.name) + ' 도어락 비밀번호</div>' +
+        '<div class="lock-row">' +
+          '<span class="lock-code" id="door-code">' + esc(branch.doorLock) + '</span>' +
+          '<button type="button" class="lock-copy" id="copy-btn" data-copy="' + esc(branch.doorLock) + '">복사</button>' +
+        '</div>' +
+        '<p class="lock-note"><strong>실제 비밀번호 적용 전 테스트 자리표시입니다.</strong> 확인 후 반영 예정이며, 실제 안내는 예약자에게 받으신 링크·문자로만 전달돼요.</p>' +
+      '</div>' +
+
+      '<div class="block" style="margin-top:9px;">' +
+        '<p class="addr">' + esc(branch.address) + '</p>' +
+        '<dl style="margin:8px 0 0;">' +
+          '<div class="kv"><dt>건물 · 층</dt><dd>' + esc(branch.building) + ' (' + esc(branch.landmark) + ')</dd></div>' +
+          '<div class="kv"><dt>지하철</dt><dd>' + esc(branch.subway) + '</dd></div>' +
+          '<div class="kv"><dt>도보 안내</dt><dd>' + esc(branch.walk) + '</dd></div>' +
+        '</dl>' +
+        '<div class="btn-row">' +
+          '<a class="btn btn-outline" href="' + esc(naverMap) + '" target="_blank" rel="noopener noreferrer">🧭 네이버 지도</a>' +
+          '<a class="btn btn-outline" href="' + esc(branch.kakaoMap) + '" target="_blank" rel="noopener noreferrer">🧭 카카오맵</a>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+
+    /* 02 입실 전 필수 확인 */
+    '<section class="card" id="sec-rules">' +
+      '<div class="card-head">' +
+        '<span class="num">02</span>' +
+        '<div><h2>입실 전 필수 확인</h2><p class="desc">취식 보증금 &amp; 이용 수칙</p></div>' +
+      '</div>' +
+
+      '<div class="block accent">' +
+        '<p class="block-title">🍕 취식 시 청소(설거지) 보증금</p>' +
+        '<p>음식·주류 반입 가능해요. 취식하면 <strong>청소·설거지 보증금</strong>이 적용됩니다.</p>' +
+        '<div class="deposit-grid">' +
+          '<div class="deposit-cell"><span class="when">평일</span><span class="amount">1만 원</span></div>' +
+          '<div class="deposit-cell hot"><span class="when">주말 · 공휴일</span><span class="amount">3만 원</span></div>' +
+        '</div>' +
+        '<p class="small">간단한 음료·다과(냄새·부스러기 없는 종류)는 보증금이 없어요. 닌텐도 스위치 대여 시 <strong>보증금 5만 원</strong> 별도.<br>보증금 입금 계좌: <strong>확인 후 반영 예정 (테스트 자리표시)</strong></p>' +
+      '</div>' +
+
+      '<div class="block">' +
+        '<p class="block-title">🧹 셀프 뒷정리는 필수</p>' +
+        '<ul class="list">' +
+          '<li><strong>정시 입실 · 정각 퇴실</strong> — 다음 팀을 위해 5분 전까지 정리해 주세요. 예약 시간 외 이용 시 추가 요금이 발생해요.</li>' +
+          '<li><strong>실내화 착용</strong> 후 퇴실 시 실내화를 정리해 주세요.</li>' +
+          '<li><strong>자리 원상복구 · 설거지 · 물품 정리 · 전원 OFF</strong>까지 해 주세요.</li>' +
+          '<li>퇴실 정리 후 인증 사진을 보내주시면 <strong>보증금 확인 즉시 환급</strong>돼요.</li>' +
+        '</ul>' +
+      '</div>' +
+
+      '<div class="block">' +
+        '<p class="block-title">🗑️ 음식물 쓰레기 안내</p>' +
+        '<ul class="list">' +
+          '<li><strong>일반 · 재활용</strong>(플라스틱·캔·병·종이)은 종류별로 분리해 <strong>공간 내부 쓰레기통</strong>에 담아 주세요.</li>' +
+          '<li><strong>음식물 쓰레기와 대형 쓰레기</strong>는 내부 음식물 봉투에 담아 <strong>건물 1층 지정 위치</strong>에 직접 배출해 주세요.</li>' +
+          '<li>내부 흡연은 절대 금지(전자담배 포함)예요.</li>' +
+        '</ul>' +
+        '<div class="alert"><span class="ico" aria-hidden="true">⚠️</span><span>음식물 쓰레기를 1층 지정 위치에 미처리(미배출)하면 청소 보증금이 전액 차감돼요.</span></div>' +
+      '</div>' +
+    '</section>' +
+
+    /* 03 공간 이용 팁 */
+    '<section class="card" id="sec-tips">' +
+      '<div class="card-head">' +
+        '<span class="num">03</span>' +
+        '<div><h2>공간 이용 팁</h2><p class="desc">편하게 이용하실 수 있게 모았어요.</p></div>' +
+      '</div>' +
+      '<div class="tips">' +
+        wifiHtml +
+        '<div class="tip">' +
+          '<span class="tip-ico" aria-hidden="true">📺</span>' +
+          '<div class="tip-body">' +
+            '<span class="tip-title">OTT · 스마트TV</span>' +
+            '<p class="tip-desc">' + esc(branch.tv) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tip">' +
+          '<span class="tip-ico" aria-hidden="true">🎮</span>' +
+          '<div class="tip-body">' +
+            '<span class="tip-title">스위치 · 보드게임</span>' +
+            '<p class="tip-desc"><strong>' + esc(branch.games) + '</strong> 보유 · 스위치 조이콘 4개(최대 4명)</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tip">' +
+          '<span class="tip-ico" aria-hidden="true">🌡️</span>' +
+          '<div class="tip-body">' +
+            '<span class="tip-title">' + (branch.no === "2" ? "온풍기 · 난방" : "난방 · 냉방") + '</span>' +
+            '<p class="tip-desc">' + esc(branch.heater) + '</p>' +
+          '</div>' +
+        '</div>' +
+        extraTipHtml +
+        '<div class="tip">' +
+          '<span class="tip-ico" aria-hidden="true">🔌</span>' +
+          '<div class="tip-body">' +
+            '<span class="tip-title">HDMI · 미러링</span>' +
+            '<p class="tip-desc">' + esc(branch.cable) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tip">' +
+          '<span class="tip-ico" aria-hidden="true">🚻</span>' +
+          '<div class="tip-body">' +
+            '<span class="tip-title">화장실</span>' +
+            '<p class="tip-desc">' + esc(branch.toilet) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+
+    /* 04 퇴실 시 필수 */
+    '<section class="card" id="sec-out">' +
+      '<div class="card-head">' +
+        '<span class="num">04</span>' +
+        '<div><h2>퇴실 시 필수</h2><p class="desc">정각 퇴실 · 사진 4곳 전송</p></div>' +
+      '</div>' +
+      '<div class="block">' +
+        '<p class="block-title">📷 퇴실 사진 4곳을 찍어 주세요</p>' +
+        '<div class="photo-grid">' +
+          '<div class="photo-cell"><span class="pico" aria-hidden="true">🚰</span><span class="ptxt">싱크대</span></div>' +
+          '<div class="photo-cell"><span class="pico" aria-hidden="true">🗑️</span><span class="ptxt">쓰레기통</span></div>' +
+          '<div class="photo-cell"><span class="pico" aria-hidden="true">🚽</span><span class="ptxt">화장실</span></div>' +
+          '<div class="photo-cell"><span class="pico" aria-hidden="true">🛋️</span><span class="ptxt">실내전경</span></div>' +
+        '</div>' +
+        '<p class="step-note">싱크대 · 쓰레기통 · 화장실 · 실내전경 4곳을 찍어 <strong>카톡 플친</strong>으로 보내주세요. 스위치를 이용했다면 칩 보관함·충전거치대 사진도 함께!</p>' +
+      '</div>' +
+      '<div class="block">' +
+        '<p class="block-title">✅ 퇴실 체크리스트</p>' +
+        '<ul class="list check">' +
+          '<li><strong>정각 퇴실</strong> (5분 전 정리 완료)</li>' +
+          '<li>자리 원상복구 · 실내화 정리</li>' +
+          '<li>설거지 · 음식물 쓰레기 1층 배출</li>' +
+          '<li>냉난방 · 전등 · TV · 게임기 전원 OFF</li>' +
+          '<li>사진 4곳 촬영 후 카톡 전송</li>' +
+        '</ul>' +
+      '</div>' +
+      '<a class="btn btn-kakao btn-block" style="margin-top:10px;" href="' + kakaoChat + '" target="_blank" rel="noopener noreferrer">💬 카톡 플친으로 퇴실 사진 보내기</a>' +
+      '<p class="step-note" style="text-align:center;">사진 확인 후 보증금을 즉시 반환해 드려요.</p>' +
+    '</section>' +
+
+    '<footer class="foot">' +
+      '<a class="btn btn-navy btn-block blog-btn" href="' + blogUrl + '" target="_blank" rel="noopener noreferrer">📖 공식 블로그에서 전체 안내 보기 ↗</a>' +
+      '<div class="foot-meta">' + esc(branch.fullName) + ' · 강남 우리끼리놀이터<br>사업자등록번호 567-42-01161</div>' +
+      '<span class="foot-test">[테스트 시안] 실제 운영 전 점검용 페이지입니다</span>' +
+    '</footer>';
+
+  /* 잠금 화면 제거 후 안내 표시 */
+  var gate = document.getElementById("gate");
+  if (gate) gate.remove();
+  app.hidden = false;
+
+  /* 원터치 복사 */
+  var copyBtn = document.getElementById("copy-btn");
+  if (copyBtn) {
+    var resetTimer = null;
+    copyBtn.addEventListener("click", function () {
+      var text = copyBtn.getAttribute("data-copy") || "";
+      function done() {
+        copyBtn.textContent = "복사됨!";
+        copyBtn.classList.add("done");
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          copyBtn.textContent = "복사";
+          copyBtn.classList.remove("done");
+        }, 1800);
+      }
+      function fallback() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        } catch (e) {
+          copyBtn.textContent = "길게 눌러 복사";
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
