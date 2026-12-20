@@ -179,10 +179,6 @@ strong { font-weight: 800; }
   border-radius: 999px;
   letter-spacing: -0.01em;
 }
-.chip-test {
-  background: var(--navy);
-  color: #FFFFFF;
-}
 .chip-branch {
   background: var(--accent-soft);
   color: var(--accent-ink);
@@ -569,16 +565,94 @@ strong { font-weight: 800; }
   color: var(--ink-muted);
   line-height: 1.7;
 }
-.foot-test {
-  display: inline-block;
-  margin-top: 8px;
+/* 보증금 계좌 */
+.account-box {
+  margin-top: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 12px;
+}
+.account-box .account-label {
+  margin: 0 0 3px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  letter-spacing: -0.01em;
+}
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.account-info {
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.account-copy {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.account-copy:active { transform: scale(0.97); }
+.account-copy.done { background: #22C55E; }
+.copy-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #FFFFFF;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  vertical-align: middle;
+  margin-left: 2px;
+  transition: background 0.15s ease;
+}
+.copy-mini.done { background: #22C55E; }
+
+/* 반환 계좌 안내 */
+.refund-callout {
+  margin-top: 9px;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 13px;
+  padding: 11px 12px 12px;
+}
+.refund-callout .rc-title {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 900;
   color: var(--accent-ink);
-  background: var(--accent-soft);
-  padding: 5px 11px;
-  border-radius: 999px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.refund-callout p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.58;
+}
+.refund-callout .btn {
+  margin-top: 9px;
+  min-height: 40px;
+  font-size: 12.5px;
 }
 
 @media (min-width: 480px) {
@@ -617,12 +691,11 @@ strong { font-weight: 800; }
   "use strict";
 
   /* 호점별 데이터
-     - code: 테스트용 확인 코드 (실제 운영 시에는 충분히 긴 임의 코드로 교체)
-     - doorLock: 실제 비밀번호 적용 전 테스트 자리표시
-     - wifi/account: 확인된 것만 기재, 확인되지 않은 값은 placeholder */
+     - code: 예약자 전용 확인 코드 (호점별 랜덤)
+     - 와이파이·보증금 계좌: 공식 블로그 안내 기준 */
   var BRANCHES = {
     "1": {
-      code: "wn1-2612",
+      code: "f0mw0n7cgv7r61",
       no: "1",
       name: "1호점",
       fullName: "강남 우리끼리놀이터 1호점",
@@ -633,21 +706,21 @@ strong { font-weight: 800; }
       walk: "강남역 10번·신논현역 7·9번 출구 직진 → 올리브영 골목 진입 후 2블럭",
       subway: "강남역 10번 출구 · 신논현역 7·9번 출구 도보 약 3분",
       kakaoMap: "https://place.map.kakao.com/10938788",
-      doorLock: "0000*",
-      doorLockPlaceholder: true,
+      doorLock: "2511*",
       wifiId: "our_noriteo",
+      wifiIdAlt: null,
       wifiPw: "noriteo711",
       wifiNote: "공식 블로그 안내 기준 · 변경 시 카톡 공지 확인",
-      account: null,
+      account: "IBK기업은행 06014436301017 이예린",
       tv: "75인치 스마트TV · 넷플릭스·유튜브·쿠팡플레이 무료 · 미러링 지원",
       cable: "HDMI 3.0m · C커넥터 구비 (기기는 개인 지참)",
       games: "닌텐도 스위치 4종 · 보드게임 15종",
-      heater: "난방·에어컨 사용 후 전원 OFF (퇴실 시 전등·TV·게임기 모두 OFF)",
+      heater: "난방·에어컨 사용 후 전원 OFF · 퇴실 시 무드등 제외 전등·TV·게임기 모두 OFF",
       toilet: "공간 내부 남여공용 단독 화장실 · 건물 1층 공용 화장실은 비밀번호 *3482",
       extraTip: null
     },
     "2": {
-      code: "wn2-2612",
+      code: "w2dfd05abdpvvz",
       no: "2",
       name: "2호점",
       fullName: "강남 우리끼리놀이터 2호점",
@@ -658,16 +731,16 @@ strong { font-weight: 800; }
       walk: "강남역 10번 출구 도보 1분 → 삼성스토어 왼쪽 골목 진입 → 1층 GS25 편의점 건물 8층",
       subway: "강남역 10번 출구 도보 1분",
       kakaoMap: "https://place.map.kakao.com/10555482",
-      doorLock: "0000*",
-      doorLockPlaceholder: true,
-      wifiId: null,
-      wifiPw: null,
-      wifiNote: "확인 후 반영 예정 (테스트 자리표시)",
-      account: null,
+      doorLock: "260901*",
+      wifiId: "U+Net7730_5G",
+      wifiIdAlt: "U+Net7730",
+      wifiPw: "G9C30@E988",
+      wifiNote: "공식 블로그 안내 기준 · 변경 시 카톡 공지 확인",
+      account: "IBK기업은행 06014436301017 이예린",
       tv: "75인치 스마트TV · 넷플릭스·유튜브·쿠팡플레이 무료 · 미러링 지원",
       cable: "HDMI 5M · C커넥터 구비 (기기는 개인 지참)",
       games: "닌텐도 스위치 5종 · 보드게임 11종",
-      heater: "온풍기 마련 · 리모컨은 리모컨함에 있어요. 사용 후 꼭 전원 OFF 후 퇴실",
+      heater: "온풍기 마련 · 리모컨은 리모컨함에 있어요. 퇴실 시 무드등 제외 전등·전원 OFF",
       toilet: "공간 내부 남여공용 단독 화장실",
       extraTip: "에어컨 리모컨도 리모컨함에 있으며, 퇴실 시 꼭 전원 OFF"
     }
@@ -690,7 +763,7 @@ strong { font-weight: 800; }
   }
 
   document.documentElement.setAttribute("data-branch", branch.no);
-  document.getElementById("top-note").textContent = branch.name + " · 테스트 시안";
+  document.getElementById("top-note").textContent = branch.name + " · 예약자 전용";
   document.title = branch.name + " 입실 안내 · 우리끼리 놀이터";
 
   function esc(s) {
@@ -703,27 +776,18 @@ strong { font-weight: 800; }
   var kakaoChat = "https://pf.kakao.com/_xjPpUG/chat";
   var blogUrl = "https://blog.naver.com/ournoriteo";
 
-  var wifiHtml;
-  if (branch.wifiId) {
-    wifiHtml =
-      '<div class="tip">' +
-        '<span class="tip-ico" aria-hidden="true">📶</span>' +
-        '<div class="tip-body">' +
-          '<span class="tip-title">와이파이</span>' +
-          '<p class="tip-desc">ID <code>' + esc(branch.wifiId) + '</code> · PW <code>' + esc(branch.wifiPw) + '</code></p>' +
-          '<p class="tip-desc" style="margin-top:3px;font-size:11.5px;">' + esc(branch.wifiNote) + '</p>' +
-        '</div>' +
-      '</div>';
-  } else {
-    wifiHtml =
-      '<div class="tip">' +
-        '<span class="tip-ico" aria-hidden="true">📶</span>' +
-        '<div class="tip-body">' +
-          '<span class="tip-title">와이파이</span>' +
-          '<p class="tip-desc"><strong>확인 후 반영 예정</strong> (테스트 자리표시) · 벽면 안내를 참고해 주세요.</p>' +
-        '</div>' +
-      '</div>';
-  }
+  var wifiHtml =
+    '<div class="tip">' +
+      '<span class="tip-ico" aria-hidden="true">📶</span>' +
+      '<div class="tip-body">' +
+        '<span class="tip-title">와이파이</span>' +
+        '<p class="tip-desc">ID <code>' + esc(branch.wifiId) + '</code>' +
+          (branch.wifiIdAlt ? ' 또는 <code>' + esc(branch.wifiIdAlt) + '</code>' : '') +
+          ' · PW <code>' + esc(branch.wifiPw) + '</code> ' +
+          '<button type="button" class="copy-mini" data-copy="' + esc(branch.wifiPw) + '">복사</button></p>' +
+        '<p class="tip-desc" style="margin-top:3px;font-size:11.5px;">' + esc(branch.wifiNote) + '</p>' +
+      '</div>' +
+    '</div>';
 
   var extraTipHtml = branch.extraTip
     ? '<div class="tip">' +
@@ -739,7 +803,6 @@ strong { font-weight: 800; }
   app.innerHTML =
     '<section class="hero">' +
       '<div class="chip-row">' +
-        '<span class="chip chip-test">[테스트 시안]</span>' +
         '<span class="chip chip-branch">' + esc(branch.name) + '</span>' +
       '</div>' +
       '<h1><span class="hl">' + esc(branch.name) + '</span> 입실 안내</h1>' +
@@ -759,7 +822,7 @@ strong { font-weight: 800; }
           '<span class="lock-code" id="door-code">' + esc(branch.doorLock) + '</span>' +
           '<button type="button" class="lock-copy" id="copy-btn" data-copy="' + esc(branch.doorLock) + '">복사</button>' +
         '</div>' +
-        '<p class="lock-note"><strong>실제 비밀번호 적용 전 테스트 자리표시입니다.</strong> 확인 후 반영 예정이며, 실제 안내는 예약자에게 받으신 링크·문자로만 전달돼요.</p>' +
+        '<p class="lock-note">도어락 비밀번호는 예약자에게 받으신 링크·문자로만 전달돼요. <strong>예약 시간 외 입실은 절대 금지</strong>예요.</p>' +
       '</div>' +
 
       '<div class="block" style="margin-top:9px;">' +
@@ -790,7 +853,19 @@ strong { font-weight: 800; }
           '<div class="deposit-cell"><span class="when">평일</span><span class="amount">1만 원</span></div>' +
           '<div class="deposit-cell hot"><span class="when">주말 · 공휴일</span><span class="amount">3만 원</span></div>' +
         '</div>' +
-        '<p class="small">간단한 음료·다과(냄새·부스러기 없는 종류)는 보증금이 없어요. 닌텐도 스위치 대여 시 <strong>보증금 5만 원</strong> 별도.<br>보증금 입금 계좌: <strong>확인 후 반영 예정 (테스트 자리표시)</strong></p>' +
+        '<p class="small">간단한 음료·다과(냄새·부스러기 없는 종류)는 보증금이 없어요. 닌텐도 스위치 대여 시 <strong>보증금 5만 원</strong> 별도.</p>' +
+        '<div class="account-box">' +
+          '<p class="account-label">보증금 입금 계좌</p>' +
+          '<div class="account-row">' +
+            '<span class="account-info">' + esc(branch.account) + '</span>' +
+            '<button type="button" class="account-copy" data-copy="' + esc(branch.account) + '">복사</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="refund-callout">' +
+          '<p class="rc-title">💬 반환받으실 계좌도 꼭 남겨주세요</p>' +
+          '<p>보증금 입금 후 <strong>반환받으실 계좌(은행 · 계좌번호 · 예금주)</strong>를 <strong>카톡 플친 @우리끼리놀이터</strong> 채팅창에 미리 남겨 주세요.</p>' +
+          '<a class="btn btn-kakao btn-block" href="' + kakaoChat + '" target="_blank" rel="noopener noreferrer">💬 카톡 플친에 반환 계좌 남기기</a>' +
+        '</div>' +
       '</div>' +
 
       '<div class="block">' +
@@ -798,7 +873,7 @@ strong { font-weight: 800; }
         '<ul class="list">' +
           '<li><strong>정시 입실 · 정각 퇴실</strong> — 다음 팀을 위해 5분 전까지 정리해 주세요. 예약 시간 외 이용 시 추가 요금이 발생해요.</li>' +
           '<li><strong>실내화 착용</strong> 후 퇴실 시 실내화를 정리해 주세요.</li>' +
-          '<li><strong>자리 원상복구 · 설거지 · 물품 정리 · 전원 OFF</strong>까지 해 주세요.</li>' +
+          '<li><strong>자리 원상복구 · 설거지 · 물품 정리 · 무드등 제외 전등 및 전원 OFF</strong>까지 해 주세요.</li>' +
           '<li>퇴실 정리 후 인증 사진을 보내주시면 <strong>보증금 확인 즉시 환급</strong>돼요.</li>' +
         '</ul>' +
       '</div>' +
@@ -883,7 +958,7 @@ strong { font-weight: 800; }
           '<li><strong>정각 퇴실</strong> (5분 전 정리 완료)</li>' +
           '<li>자리 원상복구 · 실내화 정리</li>' +
           '<li>설거지 · 음식물 쓰레기 1층 배출</li>' +
-          '<li>냉난방 · 전등 · TV · 게임기 전원 OFF</li>' +
+          '<li>냉난방 · TV · 게임기 전원 OFF · <strong>무드등 제외 전등 OFF</strong></li>' +
           '<li>사진 4곳 촬영 후 카톡 전송</li>' +
         '</ul>' +
       '</div>' +
@@ -894,7 +969,6 @@ strong { font-weight: 800; }
     '<footer class="foot">' +
       '<a class="btn btn-navy btn-block blog-btn" href="' + blogUrl + '" target="_blank" rel="noopener noreferrer">📖 공식 블로그에서 전체 안내 보기 ↗</a>' +
       '<div class="foot-meta">' + esc(branch.fullName) + ' · 사업자등록번호 567-42-01161<br>예약자 전용 입실 안내 페이지 · 검색 노출 없음(noindex)</div>' +
-      '<span class="foot-test">[테스트 시안] 실제 운영 전 점검용 페이지입니다</span>' +
     '</footer>';
 
   /* 잠금 화면 제거 후 안내 표시 */
@@ -902,10 +976,11 @@ strong { font-weight: 800; }
   if (gate) gate.remove();
   app.hidden = false;
 
-  /* 원터치 복사 */
-  var copyBtn = document.getElementById("copy-btn");
-  if (copyBtn) {
+  /* 원터치 복사 (도어락 · 보증금 계좌 · 와이파이 비밀번호) */
+  var copyBtns = document.querySelectorAll("[data-copy]");
+  Array.prototype.forEach.call(copyBtns, function (copyBtn) {
     var resetTimer = null;
+    var originalLabel = copyBtn.textContent;
     copyBtn.addEventListener("click", function () {
       var text = copyBtn.getAttribute("data-copy") || "";
       function done() {
@@ -913,7 +988,7 @@ strong { font-weight: 800; }
         copyBtn.classList.add("done");
         if (resetTimer) clearTimeout(resetTimer);
         resetTimer = setTimeout(function () {
-          copyBtn.textContent = "복사";
+          copyBtn.textContent = originalLabel;
           copyBtn.classList.remove("done");
         }, 1800);
       }
@@ -939,7 +1014,7 @@ strong { font-weight: 800; }
         fallback();
       }
     });
-  }
+  });
 })();
 </script>
 </body>
