@@ -659,10 +659,8 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   gap: 10px;
   margin-top: 12px;
 }
-@media (min-width: 720px) {
-  .access-grid { grid-template-columns: 1fr 1fr; }
-}
 .access-card {
+  display: none;
   border: 1.5px solid var(--line);
   border-radius: 16px;
   padding: 14px;
@@ -670,6 +668,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .access-card.active {
+  display: block;
   border-color: var(--bc);
   box-shadow: 0 0 0 3px var(--bc-soft);
 }
@@ -793,7 +792,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   overflow: hidden;
   background: var(--surface);
 }
-.chk-sec + .chk-sec { margin-top: 10px; }
+.chk-group + .chk-group { margin-top: 16px; }
 .chk-sec-head {
   display: flex;
   align-items: center;
@@ -828,9 +827,6 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.chk-sec.final { border-color: var(--navy); }
-.chk-sec.final .chk-sec-head { background: var(--navy-soft); }
-.chk-sec.final .chk-num { background: var(--navy); }
 .chk-item {
   display: flex;
   align-items: flex-start;
@@ -881,19 +877,21 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   text-decoration-thickness: 1.5px;
 }
 
-/* ───────── 매뉴얼 원본 사진 ───────── */
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 12px;
+/* ───────── 구역별 사진 갤러리 ───────── */
+.zone-gallery {
+  column-count: 2;
+  column-gap: 8px;
+  margin-bottom: 9px;
 }
-@media (min-width: 760px) {
-  .photo-grid { grid-template-columns: repeat(5, 1fr); }
-}
+@media (min-width: 640px) { .zone-gallery { column-count: 3; } }
+@media (min-width: 880px) { .zone-gallery { column-count: 4; } }
+.zone-gallery.single { column-count: 1; }
+.zone-gallery.single .photo-card { max-width: 540px; }
+.zone-gallery.single.portrait .photo-card { max-width: 300px; }
 .photo-card {
   display: flex;
   flex-direction: column;
+  width: 100%;
   text-align: left;
   border-radius: 14px;
   overflow: hidden;
@@ -901,18 +899,22 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   border: 1.5px solid var(--line);
   transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
   padding: 0;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
 }
+.zone-gallery .photo-card { margin: 0 0 8px; }
 .photo-card:hover { border-color: var(--bc); box-shadow: 0 8px 18px rgba(24, 32, 50, 0.08); }
 .photo-card:active { transform: scale(0.98); }
 .photo-thumb {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1448 / 2048;
+  aspect-ratio: 4 / 3;
   background: var(--surface-soft);
   overflow: hidden;
 }
-.photo-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.photo-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .photo-zoom {
   position: absolute;
   right: 7px;
@@ -933,13 +935,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 10px 10px;
-}
-.photo-page {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: var(--bc-ink);
-  letter-spacing: 0.02em;
+  padding: 7px 10px 9px;
 }
 .photo-title {
   font-size: 12px;
@@ -948,7 +944,44 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   color: var(--ink);
   letter-spacing: -0.02em;
 }
+.photo-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 9px;
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.photo-empty-ico { font-size: 15px; line-height: 1; }
+.zone-tip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: -2px 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--bc-ink);
+  letter-spacing: -0.01em;
+}
+.zone-tip em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--muted);
+}
 
+/* ───────── 쓰레기 처리장 ───────── */
+.trash-hero { margin-bottom: 8px; }
+.trash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
 /* ───────── 라이트박스 ───────── */
 .lightbox {
   position: fixed;
@@ -1091,7 +1124,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     <a class="qpill" href="#calendar">📅 예약 캘린더</a>
     <a class="qpill" href="#access">🔑 출입 비밀번호</a>
     <a class="qpill" href="#manual">🧽 청소 매뉴얼</a>
-    <a class="qpill" href="#photos">📷 매뉴얼 원본 사진</a>
+    <a class="qpill" href="#trash">🗑️ 쓰레기 처리장</a>
   </div>
 </nav>
 
@@ -1220,7 +1253,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     </div>
     <div class="chk-toolbar">
       <div class="chk-prog">
-        <div class="chk-prog-top"><span>오늘 청소 완료</span><span><strong id="chk-count">0</strong> / <span id="chk-total">30</span></span></div>
+        <div class="chk-prog-top"><span>오늘 청소 완료</span><span><strong id="chk-count">0</strong> / <span id="chk-total">15</span></span></div>
         <div class="chk-bar"><i id="chk-bar-fill"></i></div>
       </div>
       <button type="button" class="chk-reset" id="chk-reset">↺ 체크 초기화</button>
@@ -1228,13 +1261,13 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     <div id="checklist"></div>
   </section>
 
-  <!-- 매뉴얼 원본 사진 -->
-  <section class="card" id="photos" aria-labelledby="photos-title">
+  <!-- 쓰레기 처리장 -->
+  <section class="card" id="trash" aria-labelledby="trash-title">
     <div class="sec-head">
-      <h2 id="photos-title"><span class="h-emoji" aria-hidden="true">📷</span> 매뉴얼 원본 &amp; 정돈 예시 사진</h2>
-      <p class="sec-sub" id="photos-branch-label">우리끼리 놀이터 1호점 · 한서 711호 · 사진을 누르면 크게 볼 수 있어요</p>
+      <h2 id="trash-title"><span class="h-emoji" aria-hidden="true">🗑️</span> 쓰레기 처리장</h2>
+      <p class="sec-sub" id="trash-branch-label">우리끼리 놀이터 1호점 · 한서 711호 · 1층 쓰레기장 · 사진을 누르면 크게 볼 수 있어요</p>
     </div>
-    <div class="photo-grid" id="photo-grid"></div>
+    <div id="trash-body"></div>
   </section>
 
   <footer class="foot">
@@ -1246,7 +1279,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
 <!-- 라이트박스 -->
 <div class="lightbox" id="lightbox" hidden>
   <div class="lb-backdrop" data-close="1"></div>
-  <div class="lb-stage" role="dialog" aria-modal="true" aria-label="매뉴얼 사진 크게 보기">
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-label="청소 사진 크게 보기">
     <div class="lb-top">
       <span class="lb-count" id="lb-count">1 / 5</span>
       <button type="button" class="lb-close" id="lb-close" aria-label="닫기">✕</button>
@@ -1306,144 +1339,151 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   var BRANCH = {
     b1: {
       key: "b1", no: "1", name: "우리끼리 놀이터 1호점", short: "한서 711호",
-      photos: [
-        { src: "images/manual-1-1.jpg", page: "1p", title: "표지 · 완성 기준 & 청소 순서", alt: "1호점 청소 매뉴얼 1페이지 표지, 완성 기준 사진과 청소 순서" },
-        { src: "images/manual-1-2.jpg", page: "2p", title: "01 소품 정리", alt: "1호점 청소 매뉴얼 2페이지 01 소품 정리" },
-        { src: "images/manual-1-3.jpg", page: "3p", title: "02 테이블·바닥 & 03 주방", alt: "1호점 청소 매뉴얼 3페이지 02 테이블·바닥 그리고 03 주방" },
-        { src: "images/manual-1-4.jpg", page: "4p", title: "04 화장실", alt: "1호점 청소 매뉴얼 4페이지 04 화장실" },
-        { src: "images/manual-1-5.jpg", page: "5p", title: "05 쓰레기통 비우기 & 최종 체크", alt: "1호점 청소 매뉴얼 5페이지 05 쓰레기통 비우기와 나가기 전 최종 체크" }
-      ],
       sections: [
         {
-          id: "01", no: "01", title: "소품 정리",
+          id: "01", no: "01", title: "테이블·바닥",
+          images: [
+            { src: "images/b1-overview-1.jpg", title: "전체 전경 ①", ar: "2048 / 1152", alt: "1호점 청소 완료 기준 전체 전경 1 — 테이블·의자·TV·수납장이 정돈된 모습" },
+            { src: "images/b1-overview-2.jpg", title: "전체 전경 ②", ar: "2048 / 1152", alt: "1호점 청소 완료 기준 전체 전경 2 — 반대편에서 본 테이블·거울·소파 모습" }
+          ],
           items: [
-            "하얀색 장 파티용품 정리 · 담요 깔끔히 접기",
-            "보조의자 싱크대 옆 공간에 끼우기",
-            "하얀색 장 위 문구류·조명·콘센트 제자리",
-            "거울 옆 소품·충전기 제자리",
-            "TV 옆 바구니 리모컨·HDMI선·닌텐도 충전기 세팅 및 충전 확인"
+            "청소기 + 청소포 밀대로 바닥 전체 밀기 (현관문 왼쪽)",
+            "테이블 위치 맞추고 닦은 뒤 의자 정리 (머리카락·음식물 체크)",
+            "현관 슬리퍼 정리 및 머리카락 제거 (화장실용은 화장실에)"
           ]
         },
         {
-          id: "02", no: "02", title: "테이블·바닥",
+          id: "02", no: "02", title: "소품 정리",
+          images: [
+            { src: "images/b1-props-switch.jpg", title: "닌텐도·리모컨 바구니", ar: "2048 / 1536", alt: "TV 옆 흰 바구니에 리모컨과 게임기, 옆에 닌텐도 충전 거치대가 놓인 모습" },
+            { src: "images/b1-props-multitap.jpg", title: "멀티탭·거치대 보관함", ar: "2048 / 1536", alt: "회색 보관함 안에 멀티탭과 접이식 거치대를 정리한 모습" },
+            { src: "images/b1-props-stationery.jpg", title: "문구류", ar: "1536 / 2048", alt: "선반 위 트레이에 문구류와 스테이플러를 정리한 모습" },
+            { src: "images/b1-props-stand.jpg", title: "독서거치대", ar: "1536 / 2048", alt: "수납장 안 바구니에 독서거치대를 정리한 모습" },
+            { src: "images/b1-props-blanket.jpg", title: "독서거치대·담요", ar: "1536 / 2048", alt: "수납장 위 바구니에 독서거치대, 아래 칸에 담요를 정리한 모습" }
+          ],
           items: [
-            "현관문 왼쪽 청소기 + 청소포 밀대로 바닥 전체 밀기 (청소포는 재활용 쓰레기통 맨 위칸)",
-            "테이블 위치 맞추고 청소포로 닦은 후 의자 정리",
-            "의자·테이블 머리카락·음식물 제거",
-            "현관 슬리퍼 정리(화장실용은 화장실에) 및 머리카락 제거"
+            "하얀색 장 파티용품·담요·문구류 제자리",
+            "보조의자 싱크대 옆, 거울 옆 소품·멀티탭 정리",
+            "TV 옆 리모컨·HDMI선·닌텐도 충전 확인"
           ]
         },
         {
           id: "03", no: "03", title: "주방",
+          images: [
+            { src: "images/b1-kitchen.jpg", title: "상부장 그릇 정리", ar: "2048 / 1536", alt: "1호점 상부장에 접시·그릇·잔을 정리한 모습" }
+          ],
           items: [
-            "상부장 그릇 정리",
-            "설거지 안 되어 있으면 설거지",
-            "커피머신 커피캡슐 확인·버리기 및 비었으면 하부장 여분 채우기",
-            "종이컵·1회용 수세미 비치",
-            "싱크대 거름망 교체 (티백·다과 선반 뒤쪽)"
+            "상부장 그릇 정리 및 미완료 설거지",
+            "커피머신 캡슐 비우고 종이컵·수세미 채우기",
+            "싱크대 거름망 교체"
           ]
         },
         {
           id: "04", no: "04", title: "화장실",
+          images: [
+            { src: "images/b1-supplies.jpg", title: "휴지·핸드타올 비품함", ar: "1536 / 2048", alt: "1호점 비품함에 롤휴지·핸드타올·음쓰봉을 정리한 모습" },
+            { src: "images/manual-1-4.jpg", title: "화장실 매뉴얼 4p", ar: "1448 / 2048", alt: "1호점 청소 매뉴얼 4페이지 화장실 — 휴지·청소도구·비품함 위치" }
+          ],
           items: [
-            "내부장 롤휴지 채우기 · 핸드타올 부족 시 비품함에서 보충",
-            "변기 뒤 청소도구로 변기 닦기",
-            "세면대 더러우면 닦기",
-            "바닥 머리카락 찍찍이 밀대나 청소기로 밀기",
-            "변기 세정제 푸른빛 약해지면 변기 뒷뚜껑 열고 넣기 (장 맨 위)"
+            "롤휴지·핸드타올 보충",
+            "변기·세면대 닦고 바닥 머리카락 제거",
+            "변기 세정제 푸른빛 약하면 교체"
           ]
         },
         {
           id: "05", no: "05", title: "쓰레기통 비우기 & 새 봉투",
+          images: [
+            { src: "images/b1-cleaning-box.jpg", title: "청소포·비닐 보관함", ar: "1536 / 2048", alt: "청소포 밀대용 청소포와 뽑아쓰는 비닐봉투를 보관한 흰 통 모습" }
+          ],
           items: [
-            "책 매대 서랍 들어올려 봉투 사용",
-            "20L 일쓰봉 세팅, 작은 투명 비닐봉투는 커피머신 쪽 통에 끼우기",
-            "음식물봉투는 재활용 쓰레기통 왼쪽 맨 위칸에 손님용 5개 이상 여분 세팅",
-            "재활용 쓰레기통 비닐은 싱크대 아래 뽑아쓰는 비닐 사용",
-            "쓰레기는 봉투째 들고 1층 쓰레기장으로 분리 배출 (음식물쓰레기는 일쓰에 묶거나 음쓰봉에 담아 1층 배출)"
-          ]
-        },
-        {
-          id: "final", no: "✔", title: "나가기 전 최종 체크", final: true,
-          items: [
-            "소품·담요·의자 제자리",
-            "TV 옆 리모컨·HDMI·닌텐도 충전",
-            "테이블 세팅 + 바닥 밀대",
-            "커피캡슐·종이컵·수세미",
-            "화장실 휴지·핸드타월",
-            "쓰레기 배출 + 새 봉투"
+            "일반쓰레기(20L)·커피머신 통·재활용 비닐 새 봉투 세팅",
+            "손님용 음쓰봉 5장 이상 비치 (재활용통 왼쪽 맨 위칸)",
+            "쓰레기는 봉투째 1층 쓰레기장으로 분리 배출"
           ]
         }
-      ]
+      ],
+      trash: {
+        place: "1층 쓰레기장",
+        photos: [
+          { src: "images/b1-trash-all.jpg", title: "전체 안내 (①~④ 위치)", hero: true, ar: "1821 / 864", alt: "1호점 1층 쓰레기장 전체 모습 — ① 일반쓰레기 ② 음식물 쓰레기 ③ 재활용 ④ 종이·박스 위치 표시" },
+          { src: "images/b1-trash-1.jpg", title: "① 일반쓰레기", ar: "1254 / 1254", alt: "1호점 1층 쓰레기장 일반쓰레기 배출 위치 — 회색 종량제 쓰레기통" },
+          { src: "images/b1-trash-2.jpg", title: "② 음식물 쓰레기", ar: "1254 / 1254", alt: "1호점 1층 쓰레기장 음식물 쓰레기 배출 위치 — 왼쪽에서 네 번째 회색 통" },
+          { src: "images/b1-trash-3.jpg", title: "③ 재활용", ar: "1254 / 1254", alt: "1호점 1층 쓰레기장 재활용 배출 위치 — 플라스틱·캔·병" },
+          { src: "images/b1-trash-4.jpg", title: "④ 종이·박스", ar: "1254 / 1254", alt: "1호점 1층 쓰레기장 종이·박스 배출 위치 — 파란 수거함" }
+        ]
+      }
     },
     b2: {
       key: "b2", no: "2", name: "우리끼리 놀이터 2호점", short: "센터 802호",
-      photos: [
-        { src: "images/manual-2-1.jpg", page: "1p", title: "표지 · 완성 기준 & 청소 순서", alt: "2호점 청소 매뉴얼 1페이지 표지, 완성 기준 사진과 청소 순서" },
-        { src: "images/manual-2-2.jpg", page: "2p", title: "01 소품 정리", alt: "2호점 청소 매뉴얼 2페이지 01 소품 정리" },
-        { src: "images/manual-2-3.jpg", page: "3p", title: "02 테이블·바닥 & 03 주방", alt: "2호점 청소 매뉴얼 3페이지 02 테이블·바닥 그리고 03 주방" },
-        { src: "images/manual-2-4.jpg", page: "4p", title: "04 화장실", alt: "2호점 청소 매뉴얼 4페이지 04 화장실" },
-        { src: "images/manual-2-5.jpg", page: "5p", title: "05 쓰레기·비품 세팅 & 최종 체크", alt: "2호점 청소 매뉴얼 5페이지 05 쓰레기·비품 세팅과 나가기 전 최종 체크" }
-      ],
       sections: [
         {
-          id: "01", no: "01", title: "소품 정리",
+          id: "01", no: "01", title: "테이블·바닥",
+          images: [
+            { src: "images/b2-overview-1.jpg", title: "전체 전경 ①", ar: "900 / 599", alt: "2호점 청소 완료 기준 전체 전경 1 — 거울·쿠션·테이블·소파가 정돈된 모습" },
+            { src: "images/b2-overview-2.jpg", title: "전체 전경 ②", ar: "2048 / 1152", alt: "2호점 청소 완료 기준 전체 전경 2 — TV·테이블·소파가 보이는 모습" }
+          ],
           items: [
-            "TV 밑 수납장 위 정리 (게임칩은 게임칩 보관함에! 게임기는 충전기에!)",
-            "리모컨 바구니 리모컨 칸에 HDMI선 정리 · 리모컨은 사이드테이블 옆에",
-            "보드게임 수납장 보드게임 및 담요 정리",
-            "접이식 의자·선반 소품·인형·쿠션 제자리"
+            "청소기 + 청소포 밀대로 바닥 전체 밀기 (현관문 오른쪽)",
+            "테이블 위치 맞추고 의자 정리 (머리카락·음식물 체크)",
+            "현관 슬리퍼 14쌍 정리 및 머리카락 제거 (화장실용 1개는 화장실에)"
           ]
         },
         {
-          id: "02", no: "02", title: "테이블·바닥",
+          id: "02", no: "02", title: "소품 정리",
+          images: [
+            { src: "images/b2-props-switch.jpg", title: "게임칩 보관함·게임기 충전기", ar: "2048 / 1152", alt: "2호점 TV 밑 수납장 위 게임칩 보관함과 게임기 충전기 세팅 모습" },
+            { src: "images/b2-props-tv.jpg", title: "TV 밑 수납장·리모컨·노래방 기기", ar: "2048 / 1536", alt: "2호점 TV 밑 수납장 위 리모컨 바구니와 노래방 기기, 게임기를 정리한 모습" },
+            { src: "images/b2-props-sofa.jpg", title: "소파·인형·접이식 의자·창가", ar: "2048 / 1536", alt: "2호점 소파 위 인형과 옆 접이식 의자, 창가 선반이 정돈된 모습" }
+          ],
           items: [
-            "현관문 오른쪽 청소기 + 청소포 밀대로 바닥 전체 밀기 (청소포 및 기타 소모품은 싱크대 아래 수납장)",
-            "테이블 위치 맞추고 의자 정리",
-            "의자·테이블 머리카락·음식물 제거",
-            "현관 슬리퍼 정리 — 총 14쌍 (화장실 슬리퍼 1개는 화장실에) 및 머리카락 제거"
+            "TV 밑 게임칩 보관함·게임기 충전기 세팅",
+            "리모컨은 사이드테이블 옆, 바구니에 HDMI선 정리",
+            "보드게임·담요·접이식 의자·선반 소품·쿠션 제자리"
           ]
         },
         {
           id: "03", no: "03", title: "주방",
+          images: [
+            { src: "images/b2-kitchen-purifier.jpg", title: "정수기·종이컵·식기건조대", ar: "1536 / 2048", alt: "2호점 정수기 위 종이컵과 옆 식기건조대 모습" },
+            { src: "images/b2-kitchen-microwave.jpg", title: "전자레인지·위생장갑·행주", ar: "1536 / 2048", alt: "2호점 전자레인지 옆 위생장갑과 키친타올·행주를 세팅한 모습" },
+            { src: "images/b2-kitchen-basket.jpg", title: "전자레인지 위 물티슈·음쓰봉 바구니", ar: "1536 / 2048", alt: "2호점 전자레인지 위 바구니에 물티슈와 음쓰봉을 담아 둔 모습" }
+          ],
           items: [
-            "주방 소품 위치 및 상부장 그릇 정리",
-            "설거지 안 되어 있으면 설거지",
-            "싱크대 하부장에 있는 싱크대 거름망 갈아 끼우기"
+            "주방 소품·상부장 그릇 정리 및 미완료 설거지",
+            "싱크대 거름망 갈아 끼우기"
           ]
         },
         {
           id: "04", no: "04", title: "화장실",
+          images: [
+            { src: "images/b2-bathroom.jpg", title: "화장실·롤휴지 선반", ar: "1536 / 2048", alt: "2호점 화장실 변기와 오른쪽 롤휴지 선반, 핸드타올이 놓인 모습" }
+          ],
           items: [
             "오른쪽 선반 롤휴지 채우기",
-            "청소도구로 변기 닦기",
-            "바닥 머리카락 찍찍이 밀대나 청소기로 밀기",
-            "변기 세정제 푸른빛 약해지면 변기 뒷뚜껑 열고 넣기 (싱크대 아래 비품함)"
+            "변기 닦고 바닥 머리카락 제거",
+            "변기 세정제 푸른빛 약하면 교체"
           ]
         },
         {
           id: "05", no: "05", title: "쓰레기·비품 세팅",
+          images: [
+            { src: "images/b2-trash-bin.jpg", title: "3칸 분리수거함", ar: "2048 / 1536", alt: "2호점 3칸 분리수거함에 비닐이 끼워진 모습" },
+            { src: "images/b2-trash-bag.jpg", title: "분리수거함 비닐 고정", ar: "1536 / 2048", alt: "2호점 분리수거함 서랍에 비닐봉투를 구멍 뚫어 끼워 고정한 모습" }
+          ],
           items: [
-            "싱크대 아래 비품에서 일쓰봉·음쓰봉·물티슈·종이컵 등 사용",
-            "쓰레기통은 싱크대 아래 재활용봉투 사용해 구멍 뚫어 고정",
-            "일반쓰레기 칸에도 재활용봉투 끼워두고, 손님 쓰레기 버릴 땐 싱크대 아래 종량제 봉투에 옮겨 담아 버리기",
-            "손님용 음쓰봉 5장 이상 + 종량제봉투 1개 세팅",
-            "종이컵·1회용 수세미 세팅",
-            "분리수거해서 1층 쓰레기장에 버리기 (음식물쓰레기는 일쓰에 묶거나 음쓰봉에 담아 1층 배출)"
-          ]
-        },
-        {
-          id: "final", no: "✔", title: "나가기 전 최종 체크", final: true,
-          items: [
-            "게임칩 보관함·게임기 충전기",
-            "리모컨·HDMI선 제자리",
-            "보드게임·담요 정리",
-            "테이블·바닥 + 슬리퍼 14쌍",
-            "설거지·거름망·화장실 휴지",
-            "쓰레기 배출 + 새 봉투"
+            "재활용통 새 봉투 고정 (일반칸은 재활용봉투 끼우고, 버릴 땐 종량제에)",
+            "손님용 음쓰봉 5장+종량제 1장, 종이컵·수세미 세팅",
+            "분리수거해서 1층 쓰레기장에 배출"
           ]
         }
-      ]
+      ],
+      trash: {
+        place: "1층 쓰레기장",
+        photos: [
+          { src: "images/b2-trash-1.jpg", title: "분리수거장 (비닐·유리병·플라스틱·캔)", ar: "2048 / 1536", alt: "2호점 1층 분리수거장 — 비닐·유리병·플라스틱·캔 칸이 나뉜 모습" },
+          { src: "images/b2-trash-2.jpg", title: "음식물 쓰레기통", ar: "2048 / 1536", alt: "2호점 1층 음식물 쓰레기통 — 초록 통과 옆 음식물 봉투" }
+        ]
+      }
     }
   };
 
@@ -1647,8 +1687,8 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     $("tl-cards").innerHTML = cards;
   }
 
-  /* ───────── 체크리스트 ───────── */
-  var CHK_PREFIX = "wn-cleaning-v1:";
+  /* ───────── 체크리스트 & 구역별 사진 ───────── */
+  var CHK_PREFIX = "wn-cleaning-v2:";
   function chkKey(b, sid, i) { return CHK_PREFIX + b + ":" + sid + ":" + i; }
   function readChk(k) { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } }
   function writeChk(k, v) { try { if (v) localStorage.setItem(k, "1"); else localStorage.removeItem(k); } catch (e) {} }
@@ -1676,10 +1716,80 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     });
   }
 
+  /* 구역 사진 카드 (data-g = 라이트박스 전체 목록 순번) */
+  function photoCard(im, gidx) {
+    var ar = im.ar ? ' style="aspect-ratio:' + im.ar + '"' : "";
+    return '<button type="button" class="photo-card" data-g="' + gidx + '" aria-label="' + esc(im.title) + ' 사진 크게 보기">' +
+      '<span class="photo-thumb"' + ar + '>' +
+        '<img src="' + im.src + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async">' +
+        '<span class="photo-zoom" aria-hidden="true">⤢</span>' +
+      '</span>' +
+      '<span class="photo-meta">' +
+        '<span class="photo-title">' + esc(im.title) + '</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function isPortraitAr(im) {
+    var p = String(im.ar || "4 / 3").split("/");
+    return Number(p[1]) > Number(p[0]);
+  }
+
+  function zoneGalleryHtml(sec, start) {
+    var imgs = sec.images || [];
+    if (!imgs.length) {
+      return '<div class="photo-empty"><span class="photo-empty-ico" aria-hidden="true">📷</span><span>' +
+        esc(sec.no + " " + sec.title) + ' 사진 준비 중</span></div>';
+    }
+    var cls = "zone-gallery";
+    if (imgs.length === 1) cls += " single" + (isPortraitAr(imgs[0]) ? " portrait" : "");
+    return '<div class="' + cls + '">' +
+      imgs.map(function (im, i) { return photoCard(im, start + i); }).join("") +
+      '</div>' +
+      '<p class="zone-tip"><span aria-hidden="true">📷</span> 사진처럼 정리해주세요 <em>· 누르면 크게 볼 수 있어요</em></p>';
+  }
+
+  /* 지금 호점의 전체 사진 목록 (구역 사진 → 쓰레기 처리장 순) — 라이트박스 순서와 동일 */
+  function galleryOf(b) {
+    var out = [];
+    BRANCH[b].sections.forEach(function (sec) {
+      (sec.images || []).forEach(function (im) {
+        out.push({ src: im.src, title: im.title, alt: im.alt, group: sec.no + " " + sec.title });
+      });
+    });
+    ((BRANCH[b].trash && BRANCH[b].trash.photos) || []).forEach(function (im) {
+      out.push({ src: im.src, title: im.title, alt: im.alt, group: "쓰레기 처리장" });
+    });
+    return out;
+  }
+
+  function renderTrash(start) {
+    var b = BRANCH[branch];
+    var t = b.trash || { photos: [] };
+    var photos = t.photos || [];
+    var html = "";
+    if (!photos.length) {
+      html = '<div class="photo-empty"><span class="photo-empty-ico" aria-hidden="true">🗑️</span><span>' +
+        esc(b.name) + ' 쓰레기 처리장 사진 준비 중</span></div>';
+      $("trash-branch-label").textContent = b.name + " · " + b.short + " · 사진 준비 중";
+    } else {
+      var hero = null, rest = [];
+      photos.forEach(function (im, i) {
+        if (im.hero) hero = { im: im, g: start + i }; else rest.push({ im: im, g: start + i });
+      });
+      if (hero) html += '<div class="trash-hero">' + photoCard(hero.im, hero.g) + '</div>';
+      if (rest.length) html += '<div class="trash-grid">' + rest.map(function (x) { return photoCard(x.im, x.g); }).join("") + '</div>';
+      $("trash-branch-label").textContent = b.name + " · " + b.short + " · " + (t.place || "쓰레기 처리장") + " · 사진을 누르면 크게 볼 수 있어요";
+    }
+    $("trash-body").innerHTML = html;
+  }
+
   function renderChecklist() {
     var b = BRANCH[branch];
     var html = "";
+    var gi = 0;
     b.sections.forEach(function (sec) {
+      var imgs = sec.images || [];
       var items = sec.items.map(function (it, i) {
         var on = readChk(chkKey(branch, sec.id, i));
         return '<button type="button" class="chk-item" data-sec="' + sec.id + '" data-i="' + i + '" aria-pressed="' + (on ? "true" : "false") + '">' +
@@ -1687,35 +1797,22 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
           '<span class="chk-text">' + esc(it) + '</span>' +
           '</button>';
       }).join("");
-      html += '<section class="chk-sec' + (sec.final ? " final" : "") + '">' +
-        '<div class="chk-sec-head">' +
-          '<span class="chk-num" aria-hidden="true">' + sec.no + '</span>' +
-          '<h3 class="chk-sec-title">' + esc(sec.title) + '</h3>' +
-          '<span class="chk-sec-count" data-sec="' + sec.id + '"></span>' +
-        '</div>' +
-        items +
-        '</section>';
+      html += '<div class="chk-group">' +
+        zoneGalleryHtml(sec, gi) +
+        '<section class="chk-sec">' +
+          '<div class="chk-sec-head">' +
+            '<span class="chk-num" aria-hidden="true">' + sec.no + '</span>' +
+            '<h3 class="chk-sec-title">' + esc(sec.title) + '</h3>' +
+            '<span class="chk-sec-count" data-sec="' + sec.id + '"></span>' +
+          '</div>' +
+          items +
+        '</section>' +
+      '</div>';
+      gi += imgs.length;
     });
     $("checklist").innerHTML = html;
     updateChecklistProgress();
-  }
-
-  /* ───────── 사진 ───────── */
-  function renderPhotos() {
-    var b = BRANCH[branch];
-    $("photo-grid").innerHTML = b.photos.map(function (p, i) {
-      return '<button type="button" class="photo-card" data-p="' + i + '" aria-label="' + esc(p.title) + ' 사진 크게 보기">' +
-        '<span class="photo-thumb">' +
-          '<img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy">' +
-          '<span class="photo-zoom" aria-hidden="true">⤢</span>' +
-        '</span>' +
-        '<span class="photo-meta">' +
-          '<span class="photo-page">' + p.page + '</span>' +
-          '<span class="photo-title">' + esc(p.title) + '</span>' +
-        '</span>' +
-        '</button>';
-    }).join("");
-    $("photos-branch-label").textContent = b.name + " · " + b.short + " · 사진을 누르면 크게 볼 수 있어요";
+    renderTrash(gi);
   }
 
   /* ───────── 라이트박스 ───────── */
@@ -1723,18 +1820,20 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   var lbOpen = false;
 
   function lbShow(idx) {
-    var photos = BRANCH[branch].photos;
+    var photos = galleryOf(branch);
     var n = photos.length;
+    if (!n) return;
     lbIndex = ((idx % n) + n) % n;
     var p = photos[lbIndex];
     var img = $("lb-img");
     img.src = p.src;
     img.alt = p.alt;
-    $("lb-title").textContent = BRANCH[branch].name + " · " + p.title;
-    $("lb-sub").textContent = p.page + " / " + n + "페이지 · " + BRANCH[branch].short;
+    $("lb-title").textContent = p.title;
+    $("lb-sub").textContent = BRANCH[branch].name + " · " + p.group + " · " + BRANCH[branch].short;
     $("lb-count").textContent = (lbIndex + 1) + " / " + n;
   }
   function lbOpenAt(idx) {
+    if (!galleryOf(branch).length) return;
     lbOpen = true;
     lbShow(idx);
     $("lightbox").hidden = false;
@@ -1766,7 +1865,6 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     renderCalendar();
     renderTimeline();
     renderChecklist();
-    renderPhotos();
     if (persist) { try { sessionStorage.setItem("wn-cleaning-branch", b); } catch (e) {} }
   }
 
@@ -1866,10 +1964,10 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     setTimeout(function () { btn.textContent = old; }, 1300);
   });
 
-  $("photo-grid").addEventListener("click", function (e) {
-    var card = e.target.closest(".photo-card");
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest ? e.target.closest(".photo-card") : null;
     if (!card) return;
-    lbOpenAt(Number(card.getAttribute("data-p")));
+    lbOpenAt(Number(card.getAttribute("data-g")));
   });
   $("lb-close").addEventListener("click", lbClose);
   $("lb-prev").addEventListener("click", function () { lbShow(lbIndex - 1); });
