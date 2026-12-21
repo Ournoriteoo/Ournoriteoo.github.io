@@ -13,7 +13,7 @@
       "window.addEventListener('unhandledrejection',function(e){window.__errs.push('rejection: '+((e.reason&&e.reason.message)||String(e.reason)));});" +
       "(function(){var ce=console.error;console.error=function(){window.__errs.push('console.error: '+Array.prototype.slice.call(arguments).join(' '));ce.apply(console,arguments);};var cw=console.warn;console.warn=function(){window.__errs.push('console.warn: '+Array.prototype.slice.call(arguments).join(' '));cw.apply(console,arguments);};})();" +
       "<\/script>";
-    var base = location.href.replace(/_diag-check\.html.*$/, "");
+    var base = location.href.replace(/diag-check-cleaning\.html.*$/, "");
     var doc = html.replace("<head>", "<head><base href=\"" + base + "\">" + inject);
     var f = document.getElementById("f");
     var d = f.contentDocument;
