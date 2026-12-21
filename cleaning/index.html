@@ -883,11 +883,17 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   column-gap: 8px;
   margin-bottom: 9px;
 }
-@media (min-width: 640px) { .zone-gallery { column-count: 3; } }
-@media (min-width: 880px) { .zone-gallery { column-count: 4; } }
+.zone-gallery.cols-2 { max-width: 660px; }
 .zone-gallery.single { column-count: 1; }
 .zone-gallery.single .photo-card { max-width: 540px; }
 .zone-gallery.single.portrait .photo-card { max-width: 300px; }
+@media (min-width: 640px) {
+  .zone-gallery.cols-3 { column-count: 3; }
+  .zone-gallery.cols-4 { column-count: 3; }
+}
+@media (min-width: 880px) {
+  .zone-gallery.cols-4 { column-count: 4; }
+}
 .photo-card {
   display: flex;
   flex-direction: column;
@@ -1743,6 +1749,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     }
     var cls = "zone-gallery";
     if (imgs.length === 1) cls += " single" + (isPortraitAr(imgs[0]) ? " portrait" : "");
+    else cls += " cols-" + (imgs.length === 2 ? 2 : (imgs.length === 3 ? 3 : 4));
     return '<div class="' + cls + '">' +
       imgs.map(function (im, i) { return photoCard(im, start + i); }).join("") +
       '</div>' +
