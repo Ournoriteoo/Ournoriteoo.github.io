@@ -882,20 +882,22 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
 
 /* ───────── 구역별 사진 갤러리 ───────── */
 .zone-gallery {
-  column-count: 2;
-  column-gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
   margin-bottom: 9px;
 }
 .zone-gallery.cols-2 { max-width: 660px; }
-.zone-gallery.single { column-count: 1; }
+.zone-gallery.single { grid-template-columns: minmax(0, 1fr); }
 .zone-gallery.single .photo-card { max-width: 540px; }
 .zone-gallery.single.portrait .photo-card { max-width: 300px; }
 @media (min-width: 640px) {
-  .zone-gallery.cols-3 { column-count: 3; }
-  .zone-gallery.cols-4 { column-count: 3; }
+  .zone-gallery.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .zone-gallery.cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 880px) {
-  .zone-gallery.cols-4 { column-count: 4; }
+  .zone-gallery.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .photo-card {
   display: flex;
@@ -912,7 +914,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   -webkit-column-break-inside: avoid;
   page-break-inside: avoid;
 }
-.zone-gallery .photo-card { margin: 0 0 8px; }
+.zone-gallery .photo-card { margin: 0; }
 .photo-card:hover { border-color: var(--bc); box-shadow: 0 8px 18px rgba(24, 32, 50, 0.08); }
 .photo-card:active { transform: scale(0.98); }
 .photo-thumb {
