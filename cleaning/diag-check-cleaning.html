@@ -9,7 +9,7 @@
   fetch("./index.html?diag=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (html) {
     var inject = "<script>" +
       "window.__errs=[];" +
-      "window.addEventListener('error',function(e){window.__errs.push('error: '+e.message+' @'+(e.filename||'')+':'+(e.lineno||''));},true);" +
+      "window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&t.nodeType===1){window.__errs.push('resource: '+(t.tagName||'')+' '+((t.currentSrc||t.src)||(t.getAttribute&&t.getAttribute('href'))||''));}else{window.__errs.push('error: '+e.message+' @'+(e.filename||'')+':'+(e.lineno||''));}},true);" +
       "window.addEventListener('unhandledrejection',function(e){window.__errs.push('rejection: '+((e.reason&&e.reason.message)||String(e.reason)));});" +
       "(function(){var ce=console.error;console.error=function(){window.__errs.push('console.error: '+Array.prototype.slice.call(arguments).join(' '));ce.apply(console,arguments);};var cw=console.warn;console.warn=function(){window.__errs.push('console.warn: '+Array.prototype.slice.call(arguments).join(' '));cw.apply(console,arguments);};})();" +
       "<\/script>";
