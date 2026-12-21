@@ -652,6 +652,22 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   letter-spacing: -0.015em;
 }
 .notice .n-ico { flex: 0 0 auto; line-height: 1.4; }
+.supply-note {
+  margin-top: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--navy-soft);
+  border: 1.5px solid #D3DCEF;
+  color: var(--navy);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.supply-note .s-ico { flex: 0 0 auto; line-height: 1.4; }
 
 .access-grid {
   display: grid;
@@ -885,7 +901,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  align-items: start;
+  align-items: stretch;
   margin-bottom: 9px;
 }
 .zone-gallery.cols-2 { max-width: 660px; }
@@ -917,6 +933,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
 .zone-gallery .photo-card { margin: 0; }
 .photo-card:hover { border-color: var(--bc); box-shadow: 0 8px 18px rgba(24, 32, 50, 0.08); }
 .photo-card:active { transform: scale(0.98); }
+/* 모든 구역 썸네일은 4:3 크롭으로 통일 (라이트박스에서는 원본 비율 그대로) */
 .photo-thumb {
   position: relative;
   display: block;
@@ -943,6 +960,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   line-height: 1;
 }
 .photo-meta {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -988,10 +1006,18 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
 
 /* ───────── 쓰레기 처리장 ───────── */
 .trash-hero { margin-bottom: 8px; }
+/* 대표 전체 안내 사진은 ①~④ 표시가 잘리지 않게 원본 와이드 비율 유지 */
+.trash-hero .photo-thumb { aspect-ratio: 1821 / 864; }
 .trash-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  align-items: stretch;
+}
+.trash-grid.cols-1 { grid-template-columns: minmax(0, 1fr); max-width: 540px; }
+.trash-grid.cols-2 { max-width: 660px; }
+@media (min-width: 760px) {
+  .trash-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 /* ───────── 라이트박스 ───────── */
 .lightbox {
@@ -1216,6 +1242,10 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
       <span class="n-ico" aria-hidden="true">📢</span>
       <span>내부에 문제가 있다고 판단되시면 꼭 연락 부탁드립니다!</span>
     </div>
+    <div class="supply-note" role="note">
+      <span class="s-ico" aria-hidden="true">📦</span>
+      <span>모든 비품은 싱크대 하부장과 정수기 아래 수납함에 정리되어 있습니다.</span>
+    </div>
 
     <div class="access-grid">
       <div class="access-card active" data-b="b1">
@@ -1389,7 +1419,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
           items: [
             "상부장 그릇 정리 및 미완료 설거지",
             "커피머신 캡슐 비우고 종이컵·수세미 채우기",
-            "싱크대 거름망 교체"
+            "싱크대 거름망 교체 (싱크대 하부장 비품함에서 꺼내써주세요)"
           ]
         },
         {
@@ -1413,7 +1443,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
             { src: "images/cabinet-lock-000.jpg", title: "비품함 잠금장치 (000)", ar: "1024 / 474", alt: "비품함 잠금장치를 000으로 맞춘 모습 — 비품함을 닫은 뒤 000으로 잠그기" }
           ],
           items: [
-            "일반쓰레기(20L)·커피머신 통·재활용 비닐 새 봉투 세팅",
+            "일반쓰레기(20L) 쓰레기통·커피머신 쓰레기통·재활용 비닐 새 봉투 세팅",
             "손님용 음쓰봉 5장 이상 비치 (재활용통 왼쪽 맨 위칸)",
             "쓰레기는 봉투째 1층 쓰레기장으로 분리 배출",
             "비품함 닫으신 후 잠금장치 비밀번호 '000'으로 맞춰주세요"
@@ -1468,7 +1498,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
             { src: "images/b2-kitchen-purifier.jpg", title: "정수기·종이컵·식기건조대", ar: "1536 / 2048", alt: "2호점 정수기 위 종이컵과 옆 식기건조대 모습" },
             { src: "images/b2-kitchen-microwave.jpg", title: "전자레인지·위생장갑·행주", ar: "1536 / 2048", alt: "2호점 전자레인지 옆 위생장갑과 키친타올·행주를 세팅한 모습" },
             { src: "images/b2-kitchen-basket.jpg", title: "전자레인지 위 물티슈·음쓰봉 바구니", ar: "1536 / 2048", alt: "2호점 전자레인지 위 바구니에 물티슈와 음쓰봉을 담아 둔 모습" },
-            { src: "images/drain-mesh.jpg", title: "싱크대 거름망 (1호점 공용 사진)", ar: "816 / 377", alt: "싱크대 배수구에 끼우는 거름망 — 사진처럼 갈아 끼우기 (1호점 공용 사진)" }
+            { src: "images/drain-mesh.jpg", title: "싱크대 거름망", ar: "816 / 377", alt: "싱크대 배수구에 끼우는 거름망 — 사진처럼 갈아 끼우기" }
           ],
           items: [
             "주방 소품·상부장 그릇 정리 및 미완료 설거지",
@@ -1746,11 +1776,10 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
     });
   }
 
-  /* 구역 사진 카드 (data-g = 라이트박스 전체 목록 순번) */
+  /* 구역 사진 카드 (data-g = 라이트박스 전체 목록 순번) — 썸네일은 CSS 4:3 크롭 통일, 라이트박스는 원본 비율 유지 */
   function photoCard(im, gidx) {
-    var ar = im.ar ? ' style="aspect-ratio:' + im.ar + '"' : "";
     return '<button type="button" class="photo-card" data-g="' + gidx + '" aria-label="' + esc(im.title) + ' 사진 크게 보기">' +
-      '<span class="photo-thumb"' + ar + '>' +
+      '<span class="photo-thumb">' +
         '<img src="' + im.src + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async">' +
         '<span class="photo-zoom" aria-hidden="true">⤢</span>' +
       '</span>' +
@@ -1809,7 +1838,8 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
         if (im.hero) hero = { im: im, g: start + i }; else rest.push({ im: im, g: start + i });
       });
       if (hero) html += '<div class="trash-hero">' + photoCard(hero.im, hero.g) + '</div>';
-      if (rest.length) html += '<div class="trash-grid">' + rest.map(function (x) { return photoCard(x.im, x.g); }).join("") + '</div>';
+      var tcols = rest.length <= 2 ? rest.length : 4;
+      if (rest.length) html += '<div class="trash-grid cols-' + tcols + '">' + rest.map(function (x) { return photoCard(x.im, x.g); }).join("") + '</div>';
       $("trash-branch-label").textContent = b.name + " · " + b.short + " · " + (t.place || "쓰레기 처리장") + " · 사진을 누르면 크게 볼 수 있어요";
     }
     $("trash-body").innerHTML = html;
