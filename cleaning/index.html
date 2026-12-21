@@ -1014,6 +1014,8 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   gap: 8px;
   align-items: stretch;
 }
+/* ①~④ 안내 사진은 상단 라벨이 잘리지 않게 위쪽 기준으로 4:3 크롭 */
+.trash-grid .photo-thumb img { object-position: center 8%; }
 .trash-grid.cols-1 { grid-template-columns: minmax(0, 1fr); max-width: 540px; }
 .trash-grid.cols-2 { max-width: 660px; }
 @media (min-width: 760px) {
