@@ -786,13 +786,16 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
 .chk-reset:hover { border-color: var(--bc); color: var(--bc-ink); }
 .chk-reset:active { transform: scale(0.97); }
 
-.chk-sec {
+.chk-group {
   border: 1.5px solid var(--line);
   border-radius: 16px;
   overflow: hidden;
   background: var(--surface);
+  box-shadow: 0 4px 14px rgba(24, 32, 50, 0.04);
 }
 .chk-group + .chk-group { margin-top: 16px; }
+.chk-zone-photos { padding: 12px 12px 3px; }
+.chk-zone-photos .zone-tip { margin: 0 0 9px; }
 .chk-sec-head {
   display: flex;
   align-items: center;
@@ -1350,7 +1353,8 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
           id: "01", no: "01", title: "테이블·바닥",
           images: [
             { src: "images/b1-overview-1.jpg", title: "전체 전경 ①", ar: "2048 / 1152", alt: "1호점 청소 완료 기준 전체 전경 1 — 테이블·의자·TV·수납장이 정돈된 모습" },
-            { src: "images/b1-overview-2.jpg", title: "전체 전경 ②", ar: "2048 / 1152", alt: "1호점 청소 완료 기준 전체 전경 2 — 반대편에서 본 테이블·거울·소파 모습" }
+            { src: "images/b1-overview-2.jpg", title: "전체 전경 ②", ar: "2048 / 1152", alt: "1호점 청소 완료 기준 전체 전경 2 — 반대편에서 본 테이블·거울·소파 모습" },
+            { src: "images/b1-slippers.jpg", title: "신발장", ar: "474 / 1024", alt: "1호점 현관 벽면 신발장에 슬리퍼를 가지런히 정리한 모습" }
           ],
           items: [
             "청소기 + 청소포 밀대로 바닥 전체 밀기 (현관문 왼쪽)",
@@ -1362,9 +1366,9 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
           id: "02", no: "02", title: "소품 정리",
           images: [
             { src: "images/b1-props-switch.jpg", title: "닌텐도·리모컨 바구니", ar: "2048 / 1536", alt: "TV 옆 흰 바구니에 리모컨과 게임기, 옆에 닌텐도 충전 거치대가 놓인 모습" },
+            { src: "images/b1-props-party.jpg", title: "파티용품·보드게임 수납장", ar: "2048 / 1536", alt: "1호점 흰색 수납장 위 칸에 생일 안경·머리띠 등 파티용품, 아래 칸에 보드게임을 정리한 모습" },
             { src: "images/b1-props-multitap.jpg", title: "멀티탭·거치대 보관함", ar: "2048 / 1536", alt: "회색 보관함 안에 멀티탭과 접이식 거치대를 정리한 모습" },
             { src: "images/b1-props-stationery.jpg", title: "문구류", ar: "1536 / 2048", alt: "선반 위 트레이에 문구류와 스테이플러를 정리한 모습" },
-            { src: "images/b1-props-stand.jpg", title: "독서거치대", ar: "1536 / 2048", alt: "수납장 안 바구니에 독서거치대를 정리한 모습" },
             { src: "images/b1-props-blanket.jpg", title: "독서거치대·담요", ar: "1536 / 2048", alt: "수납장 위 바구니에 독서거치대, 아래 칸에 담요를 정리한 모습" }
           ],
           items: [
@@ -1376,7 +1380,9 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
         {
           id: "03", no: "03", title: "주방",
           images: [
-            { src: "images/b1-kitchen.jpg", title: "상부장 그릇 정리", ar: "2048 / 1536", alt: "1호점 상부장에 접시·그릇·잔을 정리한 모습" }
+            { src: "images/b1-kitchen.jpg", title: "상부장 그릇 정리", ar: "2048 / 1536", alt: "1호점 상부장에 접시·그릇·잔을 정리한 모습" },
+            { src: "images/b1-kitchen-sink.jpg", title: "싱크대·커피머신", ar: "1024 / 474", alt: "1호점 싱크대 식기건조대와 커피머신·종이컵이 놓인 모습" },
+            { src: "images/drain-mesh.jpg", title: "싱크대 하수구 거름망", ar: "816 / 377", alt: "싱크대 배수구에 끼운 거름망 — 청소 후 새 거름망으로 교체" }
           ],
           items: [
             "상부장 그릇 정리 및 미완료 설거지",
@@ -1387,24 +1393,28 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
         {
           id: "04", no: "04", title: "화장실",
           images: [
-            { src: "images/b1-supplies.jpg", title: "휴지·핸드타올 비품함", ar: "1536 / 2048", alt: "1호점 비품함에 롤휴지·핸드타올·음쓰봉을 정리한 모습" },
-            { src: "images/manual-1-4.jpg", title: "화장실 매뉴얼 4p", ar: "1448 / 2048", alt: "1호점 청소 매뉴얼 4페이지 화장실 — 휴지·청소도구·비품함 위치" }
+            { src: "images/b1-bathroom.jpg", title: "화장실 전경", ar: "1536 / 2048", alt: "1호점 화장실 세면대·거울·핸드타올 디스펜서와 변기가 정돈된 모습" },
+            { src: "images/b1-bathroom-cabinet.jpg", title: "변기 뒤 비품함", ar: "1024 / 474", alt: "1호점 변기 뒤 비품함 안에 롤휴지와 핸드타올을 정리한 모습" }
           ],
           items: [
-            "롤휴지·핸드타올 보충",
+            "변기 뒤 비품함에 롤휴지, 핸드타올 보충",
             "변기·세면대 닦고 바닥 머리카락 제거",
             "변기 세정제 푸른빛 약하면 교체"
           ]
         },
         {
-          id: "05", no: "05", title: "쓰레기통 비우기 & 새 봉투",
+          id: "05", no: "05", title: "쓰레기통 비우기 & 새 봉투끼우기",
           images: [
-            { src: "images/b1-cleaning-box.jpg", title: "청소포·비닐 보관함", ar: "1536 / 2048", alt: "청소포 밀대용 청소포와 뽑아쓰는 비닐봉투를 보관한 흰 통 모습" }
+            { src: "images/b1-trash-recycle.jpg", title: "재활용 분리수거함", ar: "1024 / 474", alt: "1호점 재활용 분리수거함 — 종이류 수거함과 물티슈·비닐이 정돈된 모습" },
+            { src: "images/b1-supplies.jpg", title: "휴지·핸드타올 비품함", ar: "1536 / 2048", alt: "1호점 비품함에 롤휴지·핸드타올·음쓰봉을 정리한 모습" },
+            { src: "images/b1-cleaning-box.jpg", title: "청소포·비닐 보관함", ar: "1536 / 2048", alt: "청소포 밀대용 청소포와 뽑아쓰는 비닐봉투를 보관한 흰 통 모습" },
+            { src: "images/cabinet-lock-000.jpg", title: "비품함 잠금장치 (000)", ar: "1024 / 474", alt: "비품함 잠금장치를 000으로 맞춘 모습 — 비품함을 닫은 뒤 000으로 잠그기" }
           ],
           items: [
             "일반쓰레기(20L)·커피머신 통·재활용 비닐 새 봉투 세팅",
             "손님용 음쓰봉 5장 이상 비치 (재활용통 왼쪽 맨 위칸)",
-            "쓰레기는 봉투째 1층 쓰레기장으로 분리 배출"
+            "쓰레기는 봉투째 1층 쓰레기장으로 분리 배출",
+            "비품함 닫으신 후 잠금장치 비밀번호 '000'으로 맞춰주세요"
           ]
         }
       ],
@@ -1426,7 +1436,9 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
           id: "01", no: "01", title: "테이블·바닥",
           images: [
             { src: "images/b2-overview-1.jpg", title: "전체 전경 ①", ar: "900 / 599", alt: "2호점 청소 완료 기준 전체 전경 1 — 거울·쿠션·테이블·소파가 정돈된 모습" },
-            { src: "images/b2-overview-2.jpg", title: "전체 전경 ②", ar: "2048 / 1152", alt: "2호점 청소 완료 기준 전체 전경 2 — TV·테이블·소파가 보이는 모습" }
+            { src: "images/b2-overview-2.jpg", title: "전체 전경 ②", ar: "2048 / 1152", alt: "2호점 청소 완료 기준 전체 전경 2 — TV·테이블·소파가 보이는 모습" },
+            { src: "images/b2-kitchen-overview.jpg", title: "싱크대쪽 전경", ar: "2048 / 1751", alt: "2호점 싱크대·상부장·전자레인지·정수기 쪽 전경을 정돈한 모습" },
+            { src: "images/b2-slippers.jpg", title: "신발장", ar: "1024 / 474", alt: "2호점 현관 신발장에 슬리퍼를 가지런히 정리한 모습" }
           ],
           items: [
             "청소기 + 청소포 밀대로 바닥 전체 밀기 (현관문 오른쪽)",
@@ -1438,13 +1450,14 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
           id: "02", no: "02", title: "소품 정리",
           images: [
             { src: "images/b2-props-switch.jpg", title: "게임칩 보관함·게임기 충전기", ar: "2048 / 1152", alt: "2호점 TV 밑 수납장 위 게임칩 보관함과 게임기 충전기 세팅 모습" },
-            { src: "images/b2-props-tv.jpg", title: "TV 밑 수납장·리모컨·노래방 기기", ar: "2048 / 1536", alt: "2호점 TV 밑 수납장 위 리모컨 바구니와 노래방 기기, 게임기를 정리한 모습" },
+            { src: "images/b2-props-cabinet.jpg", title: "담요·파티용품 수납장", ar: "816 / 377", alt: "2호점 나무 수납장에 담요·바구니·파티용품을 정리한 모습" },
             { src: "images/b2-props-sofa.jpg", title: "소파·인형·접이식 의자·창가", ar: "2048 / 1536", alt: "2호점 소파 위 인형과 옆 접이식 의자, 창가 선반이 정돈된 모습" }
           ],
           items: [
             "TV 밑 게임칩 보관함·게임기 충전기 세팅",
             "리모컨은 사이드테이블 옆, 바구니에 HDMI선 정리",
-            "보드게임·담요·접이식 의자·선반 소품·쿠션 제자리"
+            "보드게임·담요·접이식 의자·선반 소품·쿠션 제자리",
+            "온냉방기 전원 OFF (공기청정기는 켜놔주세요)"
           ]
         },
         {
@@ -1452,34 +1465,43 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
           images: [
             { src: "images/b2-kitchen-purifier.jpg", title: "정수기·종이컵·식기건조대", ar: "1536 / 2048", alt: "2호점 정수기 위 종이컵과 옆 식기건조대 모습" },
             { src: "images/b2-kitchen-microwave.jpg", title: "전자레인지·위생장갑·행주", ar: "1536 / 2048", alt: "2호점 전자레인지 옆 위생장갑과 키친타올·행주를 세팅한 모습" },
-            { src: "images/b2-kitchen-basket.jpg", title: "전자레인지 위 물티슈·음쓰봉 바구니", ar: "1536 / 2048", alt: "2호점 전자레인지 위 바구니에 물티슈와 음쓰봉을 담아 둔 모습" }
+            { src: "images/b2-kitchen-basket.jpg", title: "전자레인지 위 물티슈·음쓰봉 바구니", ar: "1536 / 2048", alt: "2호점 전자레인지 위 바구니에 물티슈와 음쓰봉을 담아 둔 모습" },
+            { src: "images/drain-mesh.jpg", title: "싱크대 거름망 (1호점 공용 사진)", ar: "816 / 377", alt: "싱크대 배수구에 끼우는 거름망 — 사진처럼 갈아 끼우기 (1호점 공용 사진)" }
           ],
           items: [
             "주방 소품·상부장 그릇 정리 및 미완료 설거지",
-            "싱크대 거름망 갈아 끼우기"
+            "싱크대 거름망 갈아 끼우기",
+            "사진처럼 비품세팅 및 위치 조정",
+            "비품이 다 떨어졌을 때는 싱크대 하부장에서 꺼내서 채워주시고, 없을 시에는 꼭 말씀해주세요"
           ]
         },
         {
           id: "04", no: "04", title: "화장실",
           images: [
-            { src: "images/b2-bathroom.jpg", title: "화장실·롤휴지 선반", ar: "1536 / 2048", alt: "2호점 화장실 변기와 오른쪽 롤휴지 선반, 핸드타올이 놓인 모습" }
+            { src: "images/b2-bathroom.jpg", title: "화장실·롤휴지 선반", ar: "1536 / 2048", alt: "2호점 화장실 변기와 오른쪽 롤휴지 선반, 핸드타올이 놓인 모습" },
+            { src: "images/b2-bathroom-sink.jpg", title: "화장실 세면대", ar: "1024 / 474", alt: "2호점 화장실 세면대와 거울, 핸드워시가 놓인 모습" }
           ],
           items: [
             "오른쪽 선반 롤휴지 채우기",
             "변기 닦고 바닥 머리카락 제거",
-            "변기 세정제 푸른빛 약하면 교체"
+            "변기 세정제 푸른빛 약하면 교체",
+            "화장실 쓰레기통 비우고 싱크대에 있는 롤 비닐 새로 끼우기 (중요)"
           ]
         },
         {
-          id: "05", no: "05", title: "쓰레기·비품 세팅",
+          id: "05", no: "05", title: "쓰레기통 비우기 & 새 봉투끼우기",
           images: [
             { src: "images/b2-trash-bin.jpg", title: "3칸 분리수거함", ar: "2048 / 1536", alt: "2호점 3칸 분리수거함에 비닐이 끼워진 모습" },
-            { src: "images/b2-trash-bag.jpg", title: "분리수거함 비닐 고정", ar: "1536 / 2048", alt: "2호점 분리수거함 서랍에 비닐봉투를 구멍 뚫어 끼워 고정한 모습" }
+            { src: "images/b2-trash-bag.jpg", title: "분리수거함 비닐 고정", ar: "1536 / 2048", alt: "2호점 분리수거함 서랍에 비닐봉투를 구멍 뚫어 끼워 고정한 모습" },
+            { src: "images/b2-trash-general.jpg", title: "일반쓰레기통", ar: "1024 / 474", alt: "2호점 일반쓰레기통 — 뚜껑을 연 흰색 쓰레기통에 20L 종량제 봉투를 끼운 모습" },
+            { src: "images/cabinet-lock-000.jpg", title: "비품함 잠금장치 (000)", ar: "1024 / 474", alt: "비품함 잠금장치를 000으로 맞춘 모습 — 비품함을 닫은 뒤 000으로 잠그기 (1호점 공용 사진)" }
           ],
           items: [
-            "재활용통 새 봉투 고정 (일반칸은 재활용봉투 끼우고, 버릴 땐 종량제에)",
+            "재활용통 새 봉투 고정 (재활용 분리수거 비닐 째 1층에 버리신 후 싱크대 하부장에서 비닐봉투 꺼내서 갈아끼우기)",
+            "일반쓰레기통: 싱크대 하부장에서 20L 쓰레기봉투 꺼내서 갈아끼우기",
             "손님용 음쓰봉 5장+종량제 1장, 종이컵·수세미 세팅",
-            "분리수거해서 1층 쓰레기장에 배출"
+            "분리수거해서 1층 쓰레기장에 배출",
+            "비품함 닫으신 후 잠금장치 비밀번호 '000'으로 맞춰주세요"
           ]
         }
       ],
@@ -1694,7 +1716,7 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
   }
 
   /* ───────── 체크리스트 & 구역별 사진 ───────── */
-  var CHK_PREFIX = "wn-cleaning-v2:";
+  var CHK_PREFIX = "wn-cleaning-v3:";
   function chkKey(b, sid, i) { return CHK_PREFIX + b + ":" + sid + ":" + i; }
   function readChk(k) { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } }
   function writeChk(k, v) { try { if (v) localStorage.setItem(k, "1"); else localStorage.removeItem(k); } catch (e) {} }
@@ -1804,17 +1826,15 @@ main.wrap { padding-top: 16px; padding-bottom: calc(48px + env(safe-area-inset-b
           '<span class="chk-text">' + esc(it) + '</span>' +
           '</button>';
       }).join("");
-      html += '<div class="chk-group">' +
-        zoneGalleryHtml(sec, gi) +
-        '<section class="chk-sec">' +
-          '<div class="chk-sec-head">' +
-            '<span class="chk-num" aria-hidden="true">' + sec.no + '</span>' +
-            '<h3 class="chk-sec-title">' + esc(sec.title) + '</h3>' +
-            '<span class="chk-sec-count" data-sec="' + sec.id + '"></span>' +
-          '</div>' +
-          items +
-        '</section>' +
-      '</div>';
+      html += '<section class="chk-group chk-zone" aria-labelledby="chk-zone-title-' + sec.id + '">' +
+        '<div class="chk-sec-head">' +
+          '<span class="chk-num" aria-hidden="true">' + sec.no + '</span>' +
+          '<h3 class="chk-sec-title" id="chk-zone-title-' + sec.id + '">' + esc(sec.title) + '</h3>' +
+          '<span class="chk-sec-count" data-sec="' + sec.id + '"></span>' +
+        '</div>' +
+        '<div class="chk-zone-photos">' + zoneGalleryHtml(sec, gi) + '</div>' +
+        '<div class="chk-zone-items">' + items + '</div>' +
+      '</section>';
       gi += imgs.length;
     });
     $("checklist").innerHTML = html;
