@@ -842,7 +842,7 @@ strong { font-weight: 800; }
     '<section class="card" id="sec-location">' +
       '<div class="card-head">' +
         '<span class="num">01</span>' +
-        '<div><h2>위치 &amp; 오시는 길</h2><p class="desc">정시에 도착해 노크 후 입실해 주세요.' + (branch.doorNote ? ' ' + esc(branch.doorNote) : '') + '</p></div>' +
+        '<div><h2>위치 &amp; 오시는 길</h2><p class="desc">정시에 도착해 노크 후 입실해 주세요.' + (branch.doorNote ? ' <strong style="color:#d93025;font-weight:700;">' + esc(branch.doorNote) + '</strong>' : '') + '</p></div>' +
       '</div>' +
 
       '<div class="block">' +
